@@ -1,0 +1,35 @@
+name: Sem Pressa iOS
+on:
+  push:
+    paths: ["SemPressa/**", ".github/workflows/sem-pressa.yml"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        working-directory: SemPressa
+        run: |
+          set -o pipefail
+          python3 build_guide.py && git diff --exit-code -- SemPressa/guide.json
+          xcodebuild -project SemPressa.xcodeproj -target SemPressa -sdk iphonesimulator \
+            -configuration Debug SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO build | tail -60
+      - name: Abrir no simulador
+        working-directory: SemPressa
+        run: |
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([d['udid'] for r,v in json.load(sys.stdin)['devices'].items() if 'iOS' in r for d in v if 'iPhone' in d['name']][-1])")
+          xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" build/Debug-iphonesimulator/SemPressa.app
+          mkdir shots
+          for t in rota extras cem; do
+            SIMCTL_CHILD_START_TAB=$t xcrun simctl launch --terminate-running-process "$ID" lgsbrandao.SemPressa
+            sleep 8
+            xcrun simctl io "$ID" screenshot shots/$t.png
+          done
+          # Falha se o app tiver fechado sozinho.
+          xcrun simctl spawn "$ID" launchctl list | grep SemPressa
+      - uses: actions/upload-artifact@v4
+        with: { name: telas, path: SemPressa/shots }

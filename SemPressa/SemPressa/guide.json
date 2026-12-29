@@ -1,0 +1,1511 @@
+{
+ "updated": "2026-12-29",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Just Like Paradise",
+   "lugar": "Leonida Keys",
+   "steps": [
+    {
+     "id": "prologue",
+     "kind": "missao",
+     "title": "Prologue"
+    },
+    {
+     "id": "esconda-o-dinheiro-no-assoalho",
+     "kind": "dica",
+     "title": "Esconda o dinheiro no assoalho",
+     "text": "Morrer ou ser preso zera o que você carrega. Até o banco abrir, guarde o dinheiro sob o piso da casa do Jason.",
+     "onde": "Casa do Jason, Key Lento",
+     "prazo": "buck-me"
+    },
+    {
+     "id": "gone-fishing",
+     "kind": "missao",
+     "title": "Gone Fishing"
+    },
+    {
+     "id": "pescar-no-pier-de-casa",
+     "kind": "passeio",
+     "title": "Pescar no píer de casa",
+     "text": "Tem uma vara de graça no píer atrás da casa. Escolha a vara na roda de armas, segure e solte R2/RT para lançar. As iscas melhores ficam na Ammu-Nation.",
+     "onde": "Atrás da casa do Jason",
+     "quando": "Desde o capítulo 1"
+    },
+    {
+     "id": "as-5-revistas-da-casa-do-jason",
+     "kind": "item",
+     "title": "As 5 revistas da casa do Jason",
+     "text": "Off the Hook, Body Copy, Orca, Lethal By Design e Ashes of Glory.",
+     "onde": "Casa do Jason",
+     "prazo": "tourist-trap",
+     "duvida": "Um guia diz que elas reaparecem em outros lugares mais tarde. Pegar agora sai de graça."
+    },
+    {
+     "id": "a-moto-e-o-caiaque-do-quintal",
+     "kind": "item",
+     "title": "A moto e o caiaque do quintal",
+     "text": "Uma Dinka Enduro e um Crest Kayak ficam na propriedade. O caiaque está atrás da casa, perto da rampa de barcos. Aproveite enquanto a casa é sua.",
+     "onde": "Casa do Jason",
+     "prazo": "tourist-trap"
+    },
+    {
+     "id": "gear-up",
+     "kind": "missao",
+     "title": "Gear Up"
+    },
+    {
+     "id": "compre-um-silenciador-cedo",
+     "kind": "dica",
+     "title": "Compre um silenciador cedo",
+     "text": "Arma silenciosa facilita quase todo tiroteio do começo do jogo.",
+     "onde": "Ammu-Nation, Key Lento"
+    },
+    {
+     "id": "just-a-scratch",
+     "kind": "missao",
+     "title": "Just a Scratch"
+    },
+    {
+     "id": "get-shirley-s-rum",
+     "kind": "opcional",
+     "title": "Get Shirley's Rum",
+     "text": "A vizinha pede uma garrafa de rum Salty Squid. Compre na Three Sheets Liquor.",
+     "onde": "Vizinha do Jason",
+     "quem": "Jason",
+     "prazo": "tourist-trap"
+    },
+    {
+     "id": "lab-fees",
+     "kind": "missao",
+     "title": "Lab Fees"
+    },
+    {
+     "id": "steal-the-scooter",
+     "kind": "opcional",
+     "title": "Steal the Scooter",
+     "text": "O segundo favor da Shirley. Aparece mais ou menos um dia depois do rum.",
+     "onde": "Vizinha do Jason",
+     "quem": "Jason",
+     "prazo": "tourist-trap"
+    },
+    {
+     "id": "unwanted-attention",
+     "kind": "missao",
+     "title": "Unwanted Attention"
+    },
+    {
+     "id": "mr-mangrove-e-o-skunk-ape",
+     "kind": "opcional",
+     "title": "Mr. Mangrove e o Skunk Ape",
+     "text": "Leia o cartaz perto da entrada do bar e ligue para o Kirk. São três missões atrás do pé-grande do pântano: busca, efígies nas árvores e o próprio Mr. Mangrove. As caçadas são de noite, e um guia diz que a última é só com a Lucia.",
+     "onde": "Rusty Anchor, norte de Key Lento",
+     "quando": "De noite",
+     "premio": "Rifle Mister Mangrove Laird 350 e até US$ 10.000"
+    },
+    {
+     "id": "pipework",
+     "kind": "missao",
+     "title": "Pipework"
+    },
+    {
+     "id": "camisa-e-bone-do-rusty-anchor",
+     "kind": "item",
+     "title": "Camisa e boné do Rusty Anchor",
+     "text": "Passe um tempo com o Cal no Rusty Anchor. Isso libera a camisa e o boné do bar para comprar depois.",
+     "onde": "Rusty Anchor",
+     "prazo": "tourist-trap"
+    },
+    {
+     "id": "hey-arnold",
+     "kind": "missao",
+     "title": "Hey Arnold!"
+    },
+    {
+     "id": "island-dreams",
+     "kind": "missao",
+     "title": "Island Dreams"
+    },
+    {
+     "id": "mergulhar-com-o-kenton",
+     "kind": "opcional",
+     "title": "Mergulhar com o Kenton",
+     "text": "Ele marca naufrágios no mapa e paga pelos tesouros. É dinheiro bom e fácil para o começo do jogo. Venda os dobrões para ele, não para a loja de penhores.",
+     "quando": "Depois de Island Dreams",
+     "premio": "Dinheiro e progresso nos 7 conjuntos de tesouro",
+     "duvida": "Um guia diz que ele some no fim do capítulo 1 e volta entre os capítulos 2 e 3."
+    },
+    {
+     "id": "por-do-sol-na-rodovia-das-ilhas",
+     "kind": "passeio",
+     "title": "Pôr do sol na rodovia das ilhas",
+     "text": "Dirija a estrada que liga as Keys no fim da tarde. É o melhor pôr do sol do jogo, segundo quem fotografa.",
+     "onde": "Leonida Keys",
+     "quando": "Fim da tarde"
+    },
+    {
+     "id": "farol-de-belpoint",
+     "kind": "passeio",
+     "title": "Farol de Belpoint",
+     "text": "O farol na ponta sul do mapa.",
+     "onde": "Ponta sul das Leonida Keys"
+    },
+    {
+     "id": "a-casa-em-forma-de-domo",
+     "kind": "passeio",
+     "title": "A casa em forma de domo",
+     "text": "A Experimental Home é uma das construções mais estranhas das ilhas. Leve o celular e escaneie com o WAiNK.",
+     "onde": "Bobcat Key"
+    },
+    {
+     "id": "o-dirigivel-thicc-herbie",
+     "kind": "passeio",
+     "title": "O dirigível Thicc Herbie",
+     "text": "Dá para vê-lo do mirante.",
+     "onde": "Mirante de Abismo Key"
+    },
+    {
+     "id": "feng-shui",
+     "kind": "missao",
+     "title": "Feng Shui"
+    },
+    {
+     "id": "conserte-a-casa-do-jason",
+     "kind": "dica",
+     "title": "Conserte a casa do Jason",
+     "text": "Faça todos os reparos opcionais. Melhora a relação com a Lucia antes mesmo de ela se mudar, e a relação pesa bastante no fim do jogo.",
+     "onde": "Casa do Jason",
+     "quem": "Jason",
+     "prazo": "coming-home"
+    },
+    {
+     "id": "coming-home",
+     "kind": "missao",
+     "title": "Coming Home"
+    },
+    {
+     "id": "meditar-com-a-lucia",
+     "kind": "passeio",
+     "title": "Meditar com a Lucia",
+     "text": "Aceite o convite dela em casa. Só existe neste capítulo.",
+     "onde": "Casa do Jason",
+     "prazo": "tourist-trap",
+     "duvida": "Um guia liga este momento ao troféu Positive Mental Attitude. Outro diz que nenhum troféu é perdível."
+    },
+    {
+     "id": "buck-me",
+     "kind": "missao",
+     "title": "Buck Me",
+     "text": "A partir daqui você tem o app do banco. Deposite sempre: o que está na conta não some quando você morre."
+    },
+    {
+     "id": "clean-up-after-donnie",
+     "kind": "missao",
+     "title": "Clean Up After Donnie",
+     "duvida": "Algumas listas colocam esta missão antes de Buck Me."
+    },
+    {
+     "id": "the-final-flush",
+     "kind": "segredo",
+     "title": "The Final Flush",
+     "text": "Procure o cartaz “Stop! Don't Flush” no banheiro masculino e escaneie o QR code #NOFLUSHERS.",
+     "onde": "Banheiro público de Corsair Key",
+     "quando": "Desde o capítulo 1",
+     "premio": "Fôlego máximo permanente"
+    },
+    {
+     "id": "escultura-triangler",
+     "kind": "passeio",
+     "title": "Escultura Triangler",
+     "text": "Já que você está na ilha por causa do banheiro, passe por ela.",
+     "onde": "Corsair Key"
+    },
+    {
+     "id": "o-velho-marinheiro",
+     "kind": "segredo",
+     "title": "O velho marinheiro",
+     "text": "Fale com ele no bar e recuse o preço. Ele baixa para US$ 5.",
+     "onde": "Bar em Key Lento",
+     "quando": "Entre 2h e 4h",
+     "premio": "Arpão Arras Bullhead"
+    },
+    {
+     "id": "down-to-earth",
+     "kind": "missao",
+     "title": "Down to Earth"
+    },
+    {
+     "id": "day-release",
+     "kind": "missao",
+     "title": "Day Release"
+    },
+    {
+     "id": "clear-skies",
+     "kind": "missao",
+     "title": "Clear Skies"
+    },
+    {
+     "id": "venda-as-drogas-perdidas-ao-donnie",
+     "kind": "dica",
+     "title": "Venda as drogas perdidas ao Donnie",
+     "text": "Ele para de comprar depois da próxima missão.",
+     "prazo": "swamped"
+    },
+    {
+     "id": "swamped",
+     "kind": "missao",
+     "title": "Swamped"
+    },
+    {
+     "id": "o-revolver-do-donnie",
+     "kind": "item",
+     "title": "O revólver do Donnie",
+     "text": "Um H&L .38 fica no porta-malas do carro do Donnie durante a próxima missão. Pegue antes de destruir o carro.",
+     "quando": "Durante Don Gone",
+     "prazo": "don-gone",
+     "duvida": "Um guia diz que ele pode voltar mais tarde num armário."
+    },
+    {
+     "id": "don-gone",
+     "kind": "missao",
+     "title": "Don Gone"
+    },
+    {
+     "id": "recalibration",
+     "kind": "missao",
+     "title": "Recalibration"
+    },
+    {
+     "id": "faca-um-save-manual-agora",
+     "kind": "dica",
+     "title": "Faça um save manual agora",
+     "text": "O jogo não tem replay de missão. Um save antigo é o único jeito de voltar.",
+     "prazo": "tourist-trap"
+    },
+    {
+     "id": "mova-ate-us-5-000-para-family-savings",
+     "kind": "dica",
+     "title": "Mova até US$ 5.000 para Family Savings",
+     "text": "O resto do dinheiro some no fim do capítulo. Gaste em armas e roupas.",
+     "prazo": "tourist-trap",
+     "duvida": "Os guias discordam sobre como dá para usar esse dinheiro depois."
+    },
+    {
+     "id": "tourist-trap",
+     "kind": "missao",
+     "title": "Tourist Trap",
+     "text": "Ponto sem volta do capítulo. As duas próximas missões vêm em sequência."
+    },
+    {
+     "id": "home-sweet-home",
+     "kind": "missao",
+     "title": "Home Sweet Home"
+    },
+    {
+     "id": "discharge-time",
+     "kind": "missao",
+     "title": "Discharge Time"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Paradise Lost",
+   "lugar": "Port Gellhorn",
+   "steps": [
+    {
+     "id": "what-s-in-the-bag",
+     "kind": "missao",
+     "title": "What's in the Bag?"
+    },
+    {
+     "id": "5-colecionaveis-do-motel",
+     "kind": "item",
+     "title": "5 colecionáveis do motel",
+     "text": "Três cartas e dois livros. O motel fecha para sempre no fim do capítulo.",
+     "onde": "Starlet Motel, Port Gellhorn",
+     "prazo": "checking-out"
+    },
+    {
+     "id": "ambulance-chaser",
+     "kind": "missao",
+     "title": "Ambulance Chaser"
+    },
+    {
+     "id": "pague-os-us-900-da-linda",
+     "kind": "dica",
+     "title": "Pague os US$ 900 da Linda",
+     "text": "Quite a dívida na recepção jogando com a Lucia para recuperar o colar dela.",
+     "onde": "Recepção do Starlet Motel",
+     "quem": "Lucia",
+     "premio": "Colar da Lucia",
+     "prazo": "checking-out"
+    },
+    {
+     "id": "just-moved-in",
+     "kind": "missao",
+     "title": "Just Moved In"
+    },
+    {
+     "id": "o-dominator-do-wyman",
+     "kind": "opcional",
+     "title": "O Dominator do Wyman",
+     "text": "Ele está mexendo no carro no estacionamento. Ajude com o ajuste.",
+     "onde": "Estacionamento do Starlet Motel",
+     "prazo": "checking-out",
+     "duvida": "Se você perder, ele ainda se apresenta em Coffee Break. O que some é o ajuste e o prêmio dele."
+    },
+    {
+     "id": "girls-trip",
+     "kind": "missao",
+     "title": "Girls' Trip"
+    },
+    {
+     "id": "save-the-alien",
+     "kind": "segredo",
+     "title": "Save the Alien",
+     "text": "Vá sozinho, de madrugada, até o carro com as luzes piscando na beira da estrada e siga o rastro.",
+     "onde": "Oeste do Starlet Motel, Kelly County",
+     "quando": "Depois das 2h, a partir do capítulo 2",
+     "premio": "Vida, fôlego e foco máximos permanentes"
+    },
+    {
+     "id": "moses",
+     "kind": "missao",
+     "title": "Moses",
+     "text": "O Moses ainda tem dois trabalhos paralelos neste capítulo."
+    },
+    {
+     "id": "gellhorn-fun-fair",
+     "kind": "passeio",
+     "title": "Gellhorn Fun Fair",
+     "text": "O parque de diversões da cidade. Conta como local do WAiNK.",
+     "onde": "Port Gellhorn"
+    },
+    {
+     "id": "daily-driver",
+     "kind": "missao",
+     "title": "Daily Driver"
+    },
+    {
+     "id": "circles-of-hell",
+     "kind": "segredo",
+     "title": "Circles of Hell",
+     "text": "Entre sozinho na garagem de luz vermelha e fale com os dois na porta. Termina em luta contra um chefe, então salve antes.",
+     "onde": "Norte de Port Gellhorn",
+     "quando": "Entre 0h e 4h",
+     "premio": "Vida máxima permanente, escopeta Hellspawn Comshot 12, tatuagem e camiseta",
+     "duvida": "Alguns guias dizem que abre já às 22h."
+    },
+    {
+     "id": "slam-dunk",
+     "kind": "missao",
+     "title": "Slam Dunk"
+    },
+    {
+     "id": "kyle-mckittrick",
+     "kind": "opcional",
+     "title": "Kyle McKittrick",
+     "text": "Três missões que envolvem uma fazenda e morangos mutantes.",
+     "onde": "Leia o folheto na McKittrick Farm",
+     "premio": "Cerca de US$ 1.400, fôlego máximo permanente e US$ 5.000 em um dos finais",
+     "duvida": "Outro guia diz que ele começa no Starlet Motel."
+    },
+    {
+     "id": "breakfast-run",
+     "kind": "missao",
+     "title": "Breakfast Run"
+    },
+    {
+     "id": "coffee-break",
+     "kind": "missao",
+     "title": "Coffee Break"
+    },
+    {
+     "id": "cacar-com-o-bret-vogel",
+     "kind": "opcional",
+     "title": "Caçar com o Bret Vogel",
+     "text": "Baralhos de alvos de caça e duas missões. Os 15 baralhos contam para os 100%.",
+     "quando": "Depois de Coffee Break",
+     "quem": "Jason",
+     "premio": "Fuzil Killtelligence SM-69 e US$ 500"
+    },
+    {
+     "id": "missing-tourists",
+     "kind": "opcional",
+     "title": "Missing Tourists",
+     "text": "Investigue as pistas de pessoas desaparecidas no galpão abandonado.",
+     "onde": "Galpão abandonado, Port Gellhorn",
+     "premio": "Armas únicas para saquear"
+    },
+    {
+     "id": "o-navio-fantasma-do-farol",
+     "kind": "segredo",
+     "title": "O navio fantasma do farol",
+     "text": "De noite, observe o alto do farol com binóculo. Leia o diário na casa a noroeste: o navio chega à 1h30. Navegue para leste até o motor morrer na neblina e mergulhe até o barco afundado.",
+     "onde": "Farol St. Lucia, Little Hardin Island",
+     "quando": "De noite, até 1h30",
+     "premio": "Faca amaldiçoada (Cursed Knife)"
+    },
+    {
+     "id": "afternoon-delight",
+     "kind": "missao",
+     "title": "Afternoon Delight"
+    },
+    {
+     "id": "thrillbillies",
+     "kind": "opcional",
+     "title": "Thrillbillies",
+     "text": "O primeiro da série de trabalhos do Billy.",
+     "onde": "Port Gellhorn"
+    },
+    {
+     "id": "twist-wrist-smash-grab",
+     "kind": "opcional",
+     "title": "Twist Wrist, Smash, Grab",
+     "text": "Outro trabalho do Billy. A série dele tem cinco e termina em Hometown Heroes.",
+     "premio": "Hometown Heroes libera The Lone Rider"
+    },
+    {
+     "id": "mushroom-trip",
+     "kind": "segredo",
+     "title": "Mushroom Trip",
+     "text": "Entre no contêiner laranja na margem sudeste do lago e complete o percurso.",
+     "onde": "Lago Tallaloko, Millport",
+     "quando": "Qualquer capítulo",
+     "premio": "Fôlego máximo permanente"
+    },
+    {
+     "id": "mirante-de-kalaga",
+     "kind": "passeio",
+     "title": "Mirante de Kalaga",
+     "text": "O topo é a melhor vista do mapa. Desça de bicicleta: tem uma corrida só para isso.",
+     "onde": "Mount Kalaga"
+    },
+    {
+     "id": "observatorio-hoffman-e-ruinas-espanholas",
+     "kind": "passeio",
+     "title": "Observatório Hoffman e ruínas espanholas",
+     "text": "Dois pontos bons para foto na mesma viagem.",
+     "onde": "Norte de Kelly County"
+    },
+    {
+     "id": "a-escopeta-em-cima-da-cama",
+     "kind": "item",
+     "title": "A escopeta em cima da cama",
+     "text": "Quando o ataque começar na próxima missão, pegue a Gutterball Moreland 850 na cama do seu quarto antes de atirar.",
+     "onde": "Seu quarto no motel",
+     "quando": "Durante Checking Out",
+     "prazo": "checking-out"
+    },
+    {
+     "id": "checking-out",
+     "kind": "missao",
+     "title": "Checking Out",
+     "text": "Ponto sem volta. Começa quando você encosta na porta do banheiro do quarto. Salve antes."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Tits Ass Drug Money",
+   "lugar": "Vice City",
+   "steps": [
+    {
+     "id": "welcome-to-vice-city",
+     "kind": "missao",
+     "title": "Welcome to Vice City"
+    },
+    {
+     "id": "ocean-beach-de-noite",
+     "kind": "passeio",
+     "title": "Ocean Beach de noite",
+     "text": "A faixa de hotéis com neon aceso. Ande a pé.",
+     "onde": "Ocean Beach, Vice City",
+     "quando": "Depois de anoitecer"
+    },
+    {
+     "id": "dealer-s-choice",
+     "kind": "missao",
+     "title": "Dealer's Choice"
+    },
+    {
+     "id": "o-notebook-do-apartamento",
+     "kind": "item",
+     "title": "O notebook do apartamento",
+     "text": "Leia o notebook no apartamento da Bayside. Ele traz o código de uma garagem em La Perle com um Pfister Growler rosa dentro. Carro e garagem de graça.",
+     "onde": "Apartamento da Bayside",
+     "premio": "Growler (cerca de US$ 22.660) e uma garagem",
+     "prazo": "the-cartel-heist",
+     "duvida": "Um guia dá o código 92665. Outro diz que ele pode mudar, então confira no notebook."
+    },
+    {
+     "id": "as-2-revistas-da-bayside",
+     "kind": "item",
+     "title": "As 2 revistas da Bayside",
+     "text": "Passion B.C. e Two Pricks in the Bush.",
+     "onde": "Apartamento da Bayside",
+     "prazo": "the-cartel-heist"
+    },
+    {
+     "id": "meet-the-heders",
+     "kind": "missao",
+     "title": "Meet the Heders"
+    },
+    {
+     "id": "muscle-sands",
+     "kind": "passeio",
+     "title": "Muscle Sands",
+     "text": "Academia ao ar livre e de graça na areia.",
+     "onde": "Ocean Beach"
+    },
+    {
+     "id": "dubious-provenance",
+     "kind": "missao",
+     "title": "Dubious Provenance"
+    },
+    {
+     "id": "ligue-de-volta-para-o-halifax",
+     "kind": "opcional",
+     "title": "Ligue de volta para o Halifax",
+     "text": "A história dele tem três partes. Sem a sua ligação, as outras duas somem.",
+     "prazo": "the-cartel-heist"
+    },
+    {
+     "id": "mami-knows-best",
+     "kind": "missao",
+     "title": "Mami Knows Best"
+    },
+    {
+     "id": "race-against-yago",
+     "kind": "opcional",
+     "title": "Race Against Yago",
+     "text": "Corrida com tempo limitado, marcada com uma ampulheta. Vá assim que aparecer. O Yago tem quatro missões no total.",
+     "onde": "Vice City",
+     "premio": "US$ 3.800 pelo primeiro lugar e o carro do Yago no fim da série",
+     "prazo": "the-cartel-heist"
+    },
+    {
+     "id": "south-leonida-real-estate",
+     "kind": "missao",
+     "title": "South Leonida Real Estate"
+    },
+    {
+     "id": "o-periscopio-gigante",
+     "kind": "passeio",
+     "title": "O periscópio gigante",
+     "text": "Um dos marcos do centro. Escaneie com o WAiNK.",
+     "onde": "Downtown, Vice City"
+    },
+    {
+     "id": "tyrone",
+     "kind": "missao",
+     "title": "Tyrone"
+    },
+    {
+     "id": "here-kitty-kitty",
+     "kind": "missao",
+     "title": "Here, Kitty Kitty"
+    },
+    {
+     "id": "kitty-litter-labs",
+     "kind": "opcional",
+     "title": "Kitty Litter Labs",
+     "text": "Trabalho opcional do Tyrone.",
+     "quando": "Depois de Here, Kitty Kitty"
+    },
+    {
+     "id": "spin-on-this",
+     "kind": "missao",
+     "title": "Spin on This"
+    },
+    {
+     "id": "car-service",
+     "kind": "missao",
+     "title": "Car Service"
+    },
+    {
+     "id": "randy-s-wish-list",
+     "kind": "opcional",
+     "title": "Randy's Wish List",
+     "text": "Lista de carros para roubar e entregar.",
+     "premio": "Libera Supply & Demand"
+    },
+    {
+     "id": "top-billing",
+     "kind": "missao",
+     "title": "Top Billing"
+    },
+    {
+     "id": "a-grotti-do-snapmatic",
+     "kind": "segredo",
+     "title": "A Grotti do Snapmatic",
+     "text": "Fotografe os murais 1010 para ganhar a Cheetah 1010. A oferta some no meio do capítulo e ninguém sabe exatamente quando, então faça cedo.",
+     "onde": "Vice City",
+     "premio": "Grotti Cheetah 1010",
+     "prazo": "the-cartel-heist"
+    },
+    {
+     "id": "boobie-time",
+     "kind": "missao",
+     "title": "Boobie Time"
+    },
+    {
+     "id": "first-impressions",
+     "kind": "missao",
+     "title": "First Impressions"
+    },
+    {
+     "id": "dr-merle",
+     "kind": "segredo",
+     "title": "Dr. Merle",
+     "text": "Um encontro curto que vale um bônus para sempre.",
+     "onde": "Frank's Waffles, Tequesta",
+     "quando": "Qualquer capítulo",
+     "premio": "Fôlego máximo permanente"
+    },
+    {
+     "id": "caught-slipping",
+     "kind": "missao",
+     "title": "Caught Slipping"
+    },
+    {
+     "id": "crosstown-traffic",
+     "kind": "missao",
+     "title": "Crosstown Traffic"
+    },
+    {
+     "id": "os-roubos-do-yasmani",
+     "kind": "opcional",
+     "title": "Os roubos do Yasmani",
+     "text": "Quatro trabalhos em joalherias.",
+     "premio": "Snap Gun, US$ 20.000 em itens e o que mais couber na bolsa"
+    },
+    {
+     "id": "credit-check",
+     "kind": "missao",
+     "title": "Credit Check"
+    },
+    {
+     "id": "steal-the-zorrusso-for-randy",
+     "kind": "missao",
+     "title": "Steal the Zorrusso for Randy"
+    },
+    {
+     "id": "as-manobras-do-papa-audacity",
+     "kind": "opcional",
+     "title": "As manobras do Papa Audacity",
+     "text": "A série de dublê da AudaCity. Ele paga em DacityCoin: venda na alta.",
+     "premio": "AudaCity Sandking e cerca de US$ 25.000"
+    },
+    {
+     "id": "sinfrontera-national-bank",
+     "kind": "missao",
+     "title": "Sinfrontera National Bank"
+    },
+    {
+     "id": "andy-e-a-cellerica",
+     "kind": "opcional",
+     "title": "Andy e a Cellerica",
+     "text": "Cinco missões só da Lucia.",
+     "quem": "Lucia",
+     "premio": "Troféu Road to Rehabilitation"
+    },
+    {
+     "id": "security-expert",
+     "kind": "missao",
+     "title": "Security Expert"
+    },
+    {
+     "id": "ride-or-die",
+     "kind": "missao",
+     "title": "Ride or Die"
+    },
+    {
+     "id": "ser-preso-em-capri",
+     "kind": "segredo",
+     "title": "Ser preso em Capri",
+     "text": "Ganhe 1 ou 2 estrelas da polícia de Capri no centro e se renda. A prisão vira uma missão secreta.",
+     "onde": "Capri"
+    },
+    {
+     "id": "company-property",
+     "kind": "missao",
+     "title": "Company Property"
+    },
+    {
+     "id": "a-pistola-do-monty",
+     "kind": "item",
+     "title": "A pistola do Monty",
+     "text": "Está no chão da sala de fotos durante a próxima missão.",
+     "quando": "Durante The Missing Link",
+     "prazo": "the-missing-link"
+    },
+    {
+     "id": "the-missing-link",
+     "kind": "missao",
+     "title": "The Missing Link"
+    },
+    {
+     "id": "a-kalinga-50-do-gil",
+     "kind": "item",
+     "title": "A Kalinga .50 do Gil",
+     "text": "Está dentro do cofre de treino na próxima missão.",
+     "quando": "Durante Safe Word",
+     "prazo": "safe-word"
+    },
+    {
+     "id": "safe-word",
+     "kind": "missao",
+     "title": "Safe Word"
+    },
+    {
+     "id": "o-ninho-no-topo-da-antena",
+     "kind": "segredo",
+     "title": "O ninho no topo da antena",
+     "text": "São seis ou sete minutos de escada até o topo da torre vermelha e branca. Lá em cima tem um ninho com ovos pintados. Jogue um. Leve paraquedas para descer.",
+     "onde": "Norte de Hamlet, Vice-Dale County"
+    },
+    {
+     "id": "cooties",
+     "kind": "missao",
+     "title": "Cooties"
+    },
+    {
+     "id": "a-bolsa-vermelha-do-boobie",
+     "kind": "item",
+     "title": "A bolsa vermelha do Boobie",
+     "text": "Devolva a bolsa durante a próxima missão.",
+     "quando": "Durante Bricked Up",
+     "premio": "US$ 3.500",
+     "prazo": "bricked-up"
+    },
+    {
+     "id": "bricked-up",
+     "kind": "missao",
+     "title": "Bricked Up"
+    },
+    {
+     "id": "hidden-charges",
+     "kind": "missao",
+     "title": "Hidden Charges"
+    },
+    {
+     "id": "save-cap-3",
+     "kind": "dica",
+     "title": "Save antes do golpe",
+     "text": "Confira os itens com prazo acima e faça um save manual.",
+     "prazo": "the-cartel-heist"
+    },
+    {
+     "id": "the-cartel-heist",
+     "kind": "missao",
+     "title": "The Cartel Heist",
+     "text": "Ponto sem volta do capítulo."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Vice City, Baby",
+   "lugar": "Vice City",
+   "steps": [
+    {
+     "id": "ocean-beach",
+     "kind": "missao",
+     "title": "Ocean Beach"
+    },
+    {
+     "id": "another-life",
+     "kind": "missao",
+     "title": "Another Life"
+    },
+    {
+     "id": "uma-tarde-de-minigolfe",
+     "kind": "passeio",
+     "title": "Uma tarde de minigolfe",
+     "text": "King Gator, Frontier e Dino Golf Challenge. Conta como encontro do casal.",
+     "onde": "Vice City e arredores"
+    },
+    {
+     "id": "company-cars",
+     "kind": "missao",
+     "title": "Company Cars"
+    },
+    {
+     "id": "lawyer-up",
+     "kind": "missao",
+     "title": "Lawyer Up"
+    },
+    {
+     "id": "o-barco-ultimate-edition",
+     "kind": "item",
+     "title": "O barco Ultimate Edition",
+     "text": "Só está disponível neste capítulo.",
+     "prazo": "sunset"
+    },
+    {
+     "id": "party-hard",
+     "kind": "missao",
+     "title": "Party Hard"
+    },
+    {
+     "id": "bad-driver",
+     "kind": "opcional",
+     "title": "Bad Driver!",
+     "text": "A Andrea liga depois de Party Hard e pede para você achar o Felipe em Millport. Matar rende US$ 20.000. Poupar rende o carro dele, um Declasse Impaler '80 preto, que ele deixa perto do Lost Heaven Cemetery.",
+     "onde": "Millport",
+     "quando": "Depois de Party Hard",
+     "premio": "US$ 20.000 ou o Impaler '80",
+     "prazo": "power-play"
+    },
+    {
+     "id": "heavy-lifting",
+     "kind": "missao",
+     "title": "Heavy Lifting"
+    },
+    {
+     "id": "photo-shoot",
+     "kind": "missao",
+     "title": "Photo/Shoot"
+    },
+    {
+     "id": "encontros-do-casal",
+     "kind": "passeio",
+     "title": "Encontros do casal",
+     "text": "Academia, minigolfe, sinuca, dança. Faça os que faltam antes da próxima missão. A relação no nível máximo influencia o fim do jogo.",
+     "prazo": "making-gainz"
+    },
+    {
+     "id": "making-gainz",
+     "kind": "missao",
+     "title": "Making Gainz"
+    },
+    {
+     "id": "watch-it",
+     "kind": "missao",
+     "title": "Watch It"
+    },
+    {
+     "id": "this-is-a-free-call-from",
+     "kind": "opcional",
+     "title": "This Is a Free Call From…",
+     "text": "Passe perto de Hamlet jogando com a Lucia e atenda a ligação da Shayna. É buscar alguém na prisão, com tempo limitado.",
+     "onde": "Hamlet",
+     "quem": "Lucia",
+     "prazo": "sunset",
+     "duvida": "Um guia diz que pode aparecer já no capítulo 3."
+    },
+    {
+     "id": "cash-injections",
+     "kind": "missao",
+     "title": "Cash Injections"
+    },
+    {
+     "id": "amateur-hour",
+     "kind": "missao",
+     "title": "Amateur Hour"
+    },
+    {
+     "id": "pilot-pete",
+     "kind": "opcional",
+     "title": "Pilot Pete",
+     "text": "Cinco missões aéreas só do Jason. As últimas entregas saem de vários aeródromos.",
+     "quem": "Jason",
+     "premio": "Cerca de US$ 92.000 e o Dodo do Pete"
+    },
+    {
+     "id": "dirty-work",
+     "kind": "missao",
+     "title": "Dirty Work"
+    },
+    {
+     "id": "a-kz-59-do-pete",
+     "kind": "item",
+     "title": "A KZ-59 do Pete",
+     "text": "Pegue a arma enquanto estiver nas missões dele. Se sair sem ela, perdeu.",
+     "quem": "Jason",
+     "prazo": "sunset"
+    },
+    {
+     "id": "too-much-baggage",
+     "kind": "missao",
+     "title": "Too Much Baggage"
+    },
+    {
+     "id": "o-manobrista-do-y-hotel",
+     "kind": "segredo",
+     "title": "O manobrista do Y Hotel",
+     "text": "Ele confunde você com o dono de um carro. Aceite a chave.",
+     "onde": "Y Hotel",
+     "premio": "Um carro de cerca de US$ 30.000"
+    },
+    {
+     "id": "adventures-in-babysitting",
+     "kind": "missao",
+     "title": "Adventures in Babysitting"
+    },
+    {
+     "id": "fresh-evidence",
+     "kind": "missao",
+     "title": "Fresh Evidence"
+    },
+    {
+     "id": "power-play",
+     "kind": "missao",
+     "title": "Power Play"
+    },
+    {
+     "id": "lavagem-cerebral-no-bunker",
+     "kind": "segredo",
+     "title": "Lavagem cerebral no bunker",
+     "text": "Comece pelos Friends of Freedmon e ache o bunker presidencial. Religue a energia, aperte os dois botões do hangar e sente na cadeira em frente à TV.",
+     "premio": "Foco máximo permanente e pistola Brainwasher 1922",
+     "duvida": "Outro guia liga este bônus a algo chamado Project Rumba, no capítulo 3."
+    },
+    {
+     "id": "child-s-play",
+     "kind": "missao",
+     "title": "Child's Play"
+    },
+    {
+     "id": "headliners",
+     "kind": "missao",
+     "title": "Headliners"
+    },
+    {
+     "id": "o-portal-para-outra-vice-city",
+     "kind": "segredo",
+     "title": "O portal para outra Vice City",
+     "text": "Suba até a sala de controle da torre Badger, puxe a alavanca perto da porta e aperte o botão ao lado da TV velha. Depois ligue 12 subestações de energia na ordem certa. Quem jogou os antigos vai sorrir.",
+     "onde": "Torre Badger, Key Lento, até o Reator 2, leste de Hamlet"
+    },
+    {
+     "id": "close-surveillance",
+     "kind": "missao",
+     "title": "Close Surveillance"
+    },
+    {
+     "id": "delivery-method",
+     "kind": "missao",
+     "title": "Delivery Method"
+    },
+    {
+     "id": "team-building",
+     "kind": "missao",
+     "title": "Team Building"
+    },
+    {
+     "id": "fully-catered",
+     "kind": "missao",
+     "title": "Fully Catered"
+    },
+    {
+     "id": "a-lmg-6-do-francisco",
+     "kind": "item",
+     "title": "A LMG-6 do Francisco",
+     "text": "Só dá para pegar durante a próxima missão.",
+     "quando": "Durante VCIA Takedown",
+     "prazo": "vcia-takedown"
+    },
+    {
+     "id": "vcia-takedown",
+     "kind": "missao",
+     "title": "VCIA Takedown"
+    },
+    {
+     "id": "save-cap-4",
+     "kind": "dica",
+     "title": "Save e dinheiro na Family Savings",
+     "text": "Faça um save manual e mova o dinheiro antes de continuar.",
+     "prazo": "sunset"
+    },
+    {
+     "id": "sunset",
+     "kind": "missao",
+     "title": "Sunset",
+     "text": "Ponto sem volta do capítulo."
+    },
+    {
+     "id": "starting-from-zero",
+     "kind": "missao",
+     "title": "Starting From Zero"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Top of the World, Ma",
+   "lugar": "Leonida",
+   "steps": [
+    {
+     "id": "bird-in-the-hand",
+     "kind": "missao",
+     "title": "Bird in the Hand"
+    },
+    {
+     "id": "taking-liberties",
+     "kind": "missao",
+     "title": "Taking Liberties"
+    },
+    {
+     "id": "doggie-bag",
+     "kind": "missao",
+     "title": "Doggie Bag",
+     "duvida": "Algumas listas colocam VC Baby antes."
+    },
+    {
+     "id": "vc-baby",
+     "kind": "missao",
+     "title": "VC Baby"
+    },
+    {
+     "id": "operation-savage-glory",
+     "kind": "missao",
+     "title": "Operation Savage Glory"
+    },
+    {
+     "id": "honest-abe",
+     "kind": "missao",
+     "title": "Honest Abe"
+    },
+    {
+     "id": "suba-a-relacao-para-hot-together",
+     "kind": "dica",
+     "title": "Suba a relação para Hot Together",
+     "text": "É o nível máximo e é exigido para o melhor final. Beijos, abraços, encontros e assaltos juntos contam. Um guia diz que a relação trava depois da história, então resolva agora.",
+     "prazo": "protective-custody"
+    },
+    {
+     "id": "save-antes-de-unfinished-business",
+     "kind": "dica",
+     "title": "Save antes de Unfinished Business",
+     "text": "Os guias discordam sobre qual é o ponto sem volta. Alguns dizem que é esta missão, outros que é Protective Custody. Salve antes das duas.",
+     "prazo": "unfinished-business"
+    },
+    {
+     "id": "unfinished-business",
+     "kind": "missao",
+     "title": "Unfinished Business"
+    },
+    {
+     "id": "pay-abe-s-fee",
+     "kind": "missao",
+     "title": "Pay Abe's Fee",
+     "text": "São US$ 150.000 pelo app do BuckMe. Guarde esse dinheiro."
+    },
+    {
+     "id": "ultimo-save-antes-do-fim",
+     "kind": "dica",
+     "title": "Último save antes do fim",
+     "text": "O jogo pergunta se você quer começar o final. Se escolher adiar, continua solto no mapa.",
+     "prazo": "protective-custody"
+    },
+    {
+     "id": "protective-custody",
+     "kind": "missao",
+     "title": "Protective Custody"
+    },
+    {
+     "id": "the-end-of-the-road",
+     "kind": "missao",
+     "title": "The End of the Road"
+    },
+    {
+     "id": "como-os-finais-funcionam",
+     "kind": "segredo",
+     "title": "Como os finais funcionam",
+     "text": "Duas escolhas decidem: atirar ou aceitar o acordo em Protective Custody, e nadar ou não se render em The End of the Road. Com a relação nos níveis 1 ou 2, aparece ainda a opção de separar o casal de vez.",
+     "spoiler": true
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Depois dos créditos",
+   "lugar": "Leonida inteira",
+   "steps": [
+    {
+     "id": "voce-volta-para-antes-do-final",
+     "kind": "dica",
+     "title": "Você volta para antes do final",
+     "text": "Depois dos créditos, o jogo carrega um autosave de antes do último ponto sem volta. Dinheiro, carros, armas, imóveis e colecionáveis ficam. O pagamento do golpe final não fica."
+    },
+    {
+     "id": "abra-a-aba-de-cheats",
+     "kind": "dica",
+     "title": "Abra a aba de cheats",
+     "text": "Aparece ao lado de Progress. Dinheiro de cheat nunca é salvo."
+    },
+    {
+     "id": "refazer-o-final",
+     "kind": "passeio",
+     "title": "Refazer o final",
+     "text": "Dá para jogar o fim de novo e escolher diferente. O mundo depois da história segue o último final que você viu."
+    },
+    {
+     "id": "a-cacada-de-hyde-island",
+     "kind": "opcional",
+     "title": "A caçada de Hyde Island",
+     "text": "Caçada na ilha. O rifle serve para o resto do jogo.",
+     "onde": "Hyde Island, Lummox County",
+     "quando": "Qualquer capítulo",
+     "premio": "US$ 20.000 a US$ 30.000 e o rifle FF-50"
+    },
+    {
+     "id": "freddie",
+     "kind": "opcional",
+     "title": "Freddie",
+     "text": "Um dos estranhos disponíveis em qualquer capítulo.",
+     "premio": "Dinheiro e clima de furacão"
+    },
+    {
+     "id": "o-concurso-de-iguanas",
+     "kind": "segredo",
+     "title": "O concurso de iguanas",
+     "text": "Evento aleatório que vale a parada.",
+     "quando": "Entre 6h e 19h",
+     "premio": "Foco máximo permanente"
+    },
+    {
+     "id": "o-cacador-ferido",
+     "kind": "segredo",
+     "title": "O caçador ferido",
+     "text": "Leve ele de carro até o hospital.",
+     "onde": "Estradas de terra ao sul de Hamlet",
+     "premio": "Rifle Laird 350",
+     "duvida": "Outra fonte fala em bônus de foco e o carro dele."
+    },
+    {
+     "id": "a-pessoa-na-fantasia-de-raposa",
+     "kind": "segredo",
+     "title": "A pessoa na fantasia de raposa",
+     "text": "Um encontro que abre um trabalho secreto inteiro.",
+     "quando": "Entre 19h e 6h",
+     "premio": "US$ 12.500 ou a Furry DW-9"
+    },
+    {
+     "id": "o-advogado-na-cacamba",
+     "kind": "segredo",
+     "title": "O advogado na caçamba",
+     "text": "Um encontro aleatório: ajude o advogado.",
+     "premio": "Uma pistola de graça"
+    },
+    {
+     "id": "mill-station-radar-base",
+     "kind": "segredo",
+     "title": "Mill Station Radar Base",
+     "text": "Entre na sala do lado leste e tome a droga.",
+     "onde": "Mill Station",
+     "premio": "Vida máxima permanente"
+    },
+    {
+     "id": "50-flamingos",
+     "kind": "item",
+     "title": "50 flamingos",
+     "text": "Destrua 50 flamingos de cocaína para liberar o cheat Inflatable Flamingo. Só valem os de bico preto e branco.",
+     "premio": "Cheat Inflatable Flamingo"
+    },
+    {
+     "id": "dino-golf-abandonado",
+     "kind": "passeio",
+     "title": "Dino Golf abandonado",
+     "text": "O campo de minigolfe abandonado.",
+     "onde": "Frogswater, Leonard County"
+    },
+    {
+     "id": "subir-de-barco-pelo-pantano",
+     "kind": "passeio",
+     "title": "Subir de barco pelo pântano",
+     "text": "Um dia inteiro de airboat, sem objetivo. Pare em Pelican Valley e no lago Cottonmouth.",
+     "onde": "Grassrivers"
+    },
+    {
+     "id": "skyline-na-hora-azul",
+     "kind": "passeio",
+     "title": "Skyline na hora azul",
+     "text": "Pare do outro lado da baía logo depois do pôr do sol.",
+     "onde": "Baía de Vice City",
+     "quando": "Logo após o pôr do sol"
+    }
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "title": "Crime",
+   "goals": [
+    {
+     "id": "g-tarefas-opcionais",
+     "name": "Tarefas opcionais",
+     "need": 100,
+     "inc": 1
+    },
+    {
+     "id": "g-operacoes-de-gangue",
+     "name": "Operações de gangue",
+     "need": 39,
+     "inc": 1
+    },
+    {
+     "id": "g-assaltos-a-banco",
+     "name": "Assaltos a banco",
+     "need": 22,
+     "inc": 1
+    },
+    {
+     "id": "g-cofres",
+     "name": "Cofres",
+     "need": 8,
+     "inc": 1,
+     "tip": "Ficam nos bancos grandes."
+    },
+    {
+     "id": "g-payday-loans",
+     "name": "Payday Loans",
+     "need": 7,
+     "inc": 1
+    },
+    {
+     "id": "g-smash-n-grabs",
+     "name": "Smash 'N' Grabs",
+     "need": 34,
+     "inc": 1,
+     "total": 35
+    },
+    {
+     "id": "g-stick-ups",
+     "name": "Stick Ups",
+     "need": 50,
+     "inc": 1,
+     "total": 91
+    }
+   ]
+  },
+  {
+   "title": "Receptação",
+   "goals": [
+    {
+     "id": "g-drogas",
+     "name": "Drogas",
+     "need": 100000,
+     "inc": 5000,
+     "tip": "Só conta depois que o receptador compra.",
+     "money": true
+    },
+    {
+     "id": "g-joias",
+     "name": "Joias",
+     "need": 100000,
+     "inc": 5000,
+     "money": true
+    },
+    {
+     "id": "g-notas-marcadas",
+     "name": "Notas marcadas",
+     "need": 250000,
+     "inc": 10000,
+     "money": true
+    },
+    {
+     "id": "g-veiculos-vendidos",
+     "name": "Veículos vendidos",
+     "need": 200000,
+     "inc": 10000,
+     "money": true
+    }
+   ]
+  },
+  {
+   "title": "Exploração",
+   "goals": [
+    {
+     "id": "g-locais-no-waink",
+     "name": "Locais no WAiNK",
+     "need": 100,
+     "inc": 1,
+     "total": 108,
+     "tip": "Segure para cima no direcional para abrir o app e segure R1/RB para escanear."
+    },
+    {
+     "id": "g-descobertas-submarinas",
+     "name": "Descobertas submarinas",
+     "need": 33,
+     "inc": 1,
+     "total": 33,
+     "tip": "Precisa de todas. O Kenton ajuda a achar."
+    },
+    {
+     "id": "g-flamingos-de-cocaina",
+     "name": "Flamingos de cocaína",
+     "need": 100,
+     "inc": 1,
+     "total": 125,
+     "tip": "Só valem os de bico preto e branco."
+    },
+    {
+     "id": "g-tesouros-do-kenton",
+     "name": "Tesouros do Kenton",
+     "need": 5,
+     "inc": 1,
+     "total": 7,
+     "tip": "Conjuntos completos. Venda os dobrões para ele."
+    },
+    {
+     "id": "g-conjuntos-de-cartas",
+     "name": "Conjuntos de cartas",
+     "need": 15,
+     "inc": 1,
+     "total": 18
+    },
+    {
+     "id": "g-revistas-livros-e-hqs",
+     "name": "Revistas, livros e HQs",
+     "need": 30,
+     "inc": 1,
+     "total": 34
+    },
+    {
+     "id": "g-pontos-de-meditacao",
+     "name": "Pontos de meditação",
+     "need": 15,
+     "inc": 1,
+     "total": 18
+    },
+    {
+     "id": "g-animais-estudados",
+     "name": "Animais estudados",
+     "need": 100,
+     "inc": 1,
+     "total": 255,
+     "tip": "Olhar de binóculo basta. Não precisa caçar."
+    },
+    {
+     "id": "g-modelos-de-veiculo-escaneados",
+     "name": "Modelos de veículo escaneados",
+     "need": 200,
+     "inc": 1,
+     "total": 277,
+     "tip": "Barcos e aeronaves contam."
+    }
+   ]
+  },
+  {
+   "title": "Atividades",
+   "goals": [
+    {
+     "id": "g-manobras",
+     "name": "Manobras",
+     "need": 300,
+     "inc": 1,
+     "total": 397
+    },
+    {
+     "id": "g-corridas-unicas",
+     "name": "Corridas únicas",
+     "need": 30,
+     "inc": 1,
+     "total": 40
+    },
+    {
+     "id": "g-cestas-de-basquete",
+     "name": "Cestas de basquete",
+     "need": 90,
+     "inc": 1,
+     "total": 100,
+     "tip": "São 100 aros espalhados pelo mapa."
+    },
+    {
+     "id": "g-adversarios-de-sinuca",
+     "name": "Adversários de sinuca",
+     "need": 5,
+     "inc": 1,
+     "total": 7
+    },
+    {
+     "id": "g-baralhos-de-caca-do-bret",
+     "name": "Baralhos de caça do Bret",
+     "need": 15,
+     "inc": 1,
+     "total": 15,
+     "tip": "A partir do capítulo 2."
+    },
+    {
+     "id": "g-estilos-descobertos",
+     "name": "Estilos descobertos",
+     "need": 70,
+     "inc": 1,
+     "total": 79
+    },
+    {
+     "id": "g-desafios",
+     "name": "Desafios",
+     "need": 70,
+     "inc": 1,
+     "tip": "Um guia fala em 70, outro em 80."
+    },
+    {
+     "id": "g-playlists-unicas",
+     "name": "Playlists únicas",
+     "need": 2,
+     "inc": 1,
+     "total": 2
+    }
+   ]
+  }
+ ],
+ "sources": [
+  [
+   "PowerPyx: 100%",
+   "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+  ],
+  [
+   "Space4Games: missões e capítulos",
+   "https://space4games.com/en/games-en/gta-6-all-missions-chapters-story-progress/"
+  ],
+  [
+   "Respec: capítulo 3",
+   "https://www.respec.net/guide/333-gta-6-chapter-3-missions-list"
+  ],
+  [
+   "GTA Playbook: capítulo 4",
+   "https://gtaplaybook.com/gta6/chapters/chapter-4/"
+  ],
+  [
+   "GamerTag Mythras: capítulo 5",
+   "https://gamertagmythras.com/blog/gta-6/gta-6-chapter-5-walkthrough"
+  ],
+  [
+   "TheClick: perdíveis do capítulo 1",
+   "https://www.theclick.gg/gta-6-chapter-1-missable-items-checklist/"
+  ],
+  [
+   "Screen Rant: perdíveis do capítulo 2",
+   "https://screenrant.com/gta-6-missable-collectibles-quests-items-chapter-2/"
+  ],
+  [
+   "Beebom: perdíveis do capítulo 3",
+   "https://beebom.com/gta-6-chapter-3-missables-items/"
+  ],
+  [
+   "Vice: perdíveis do capítulo 4",
+   "https://www.vice.com/en/article/gta-6-chapter-4-length-missions-missables/"
+  ],
+  [
+   "Vice: bônus permanentes",
+   "https://www.vice.com/en/article/gta-6-permanent-stat-boosts/"
+  ],
+  [
+   "Output Lag: Strangers & Freaks",
+   "https://outputlag.com/guides/gta-6-side-missions-strangers-freaks/"
+  ],
+  [
+   "Found in Leonida: easter eggs",
+   "https://foundinleonida.com/en/easter-eggs"
+  ],
+  [
+   "GamesRadar: relacionamento",
+   "https://www.gamesradar.com/games/grand-theft-auto/gta-6-relationship-status-romance/"
+  ]
+ ]
+}
