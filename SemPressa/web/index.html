@@ -77,7 +77,7 @@ header.low{height:150px}header.low h1{font-size:30px}
 .pin{position:absolute;right:0;top:4px;width:44px;height:44px;display:grid;place-items:center;color:var(--aqua)}.pin svg{width:22px;fill:currentColor}
 .route>li.has summary{padding-right:50px}
 #mapa[hidden]{display:none}
-#box{position:relative;height:min(66vh,700px);min-height:380px;border-radius:18px;overflow:hidden;background:#2b67a8;isolation:isolate}
+#box{position:relative;height:min(54vh,640px);min-height:340px;border-radius:18px;overflow:hidden;background:#2b67a8;isolation:isolate}
 #map{position:absolute;inset:0;background:#2b67a8;font:inherit}
 #map .leaflet-control-attribution{background:#1c0f24d9;color:var(--dim);font-size:11px}#map .leaflet-control-attribution a{color:var(--ink)}
 #map .leaflet-control-zoom a{width:44px;height:44px;line-height:44px;background:var(--bg);color:var(--ink);border-color:var(--line)}
@@ -90,6 +90,9 @@ header.low{height:150px}header.low h1{font-size:30px}
 .chip.l-missao .dot{border-radius:3px;box-shadow:0 0 0 1px #1c0f24}
 #info{background:var(--card);border-radius:18px;padding:16px 18px;margin-top:12px}#info h2{font-size:24px;margin:2px 0 6px}#info .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 #info .btn{background:var(--pink);color:var(--on)}#info .btn.alt{background:none;box-shadow:inset 0 0 0 2px var(--line);color:var(--ink)}
+#info{scroll-margin:64px 0 12px}.shot{margin:-16px -18px 14px;border-radius:18px 18px 0 0;overflow:hidden;background:#1a0d22}
+.shot img{display:block;width:100%;max-height:min(60vh,560px);object-fit:cover}.shot div{padding:16px 18px}.shot b{display:block;font-weight:600}.shot small{display:block;color:var(--dim);font-size:14px;line-height:1.4}
+.shot .acts{margin-top:10px!important}.shot a.btn{display:inline-flex;align-items:center;text-decoration:none;background:var(--aqua)!important}
 #info .bad{color:#ff9db8;font-weight:600;margin-top:8px}
 .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px}
 .plist button{width:100%;padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}.plist i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}.plist .l-missao i{border-radius:4px}
@@ -119,7 +122,7 @@ header.low{height:150px}header.low h1{font-size:30px}
 <section class="in" id="mapa" aria-label="Mapa de Leonida" hidden>
 <div class="row" id="lay"></div>
 <div id="box"><div id="map"></div></div>
-<div id="info" aria-live="polite"></div>
+<div id="info" aria-live="polite"></div><input type="file" id="pf" accept="image/*" hidden>
 <input type="search" id="mq" placeholder="Buscar missão, arma, carta ou bairro" aria-label="Buscar no mapa">
 <p class="note" id="mn"></p><div class="plist" id="ml"></div>
 </section>
@@ -197,14 +200,21 @@ function loadMap(){if(map||loadMap.on)return;loadMap.on=1;
 function marks(){if(!map)return;const L1=lyr();if(sel&&!L1.includes(pl[sel])&&pl[sel])L1.push(pl[sel]);const keepIds=new Set(L1.map(p=>p.id));
  for(const id in mk)if(!keepIds.has(id)){mk[id].remove();delete mk[id]}
  for(const p of L1){let m=mk[p.id];if(!m){m=mk[p.id]=L.marker(xy(p),{title:p.t,alt:p.t,icon:L.divIcon({className:'mk l-'+p.l,html:`<i>${num1(p)}</i>`,iconSize:[32,32]})}).addTo(map);
-   const s=document.createElement('span');s.textContent=p.t;m.bindTooltip(s,{permanent:true,direction:'right',offset:[12,0],className:'nm-t'}).on('click',()=>{sel=p.id;marks();info();ringOn()})}
+   const s=document.createElement('span');s.textContent=p.t;m.bindTooltip(s,{permanent:true,direction:'right',offset:[12,0],className:'nm-t'}).on('click',()=>{sel=p.id;ask=null;perr='';marks();info();ringOn();$('#info').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}
   const e=m.getElement(),on=p.id==sel;e.classList.toggle('area',p.p==2);e.classList.toggle('ok',done(p.id));e.classList.toggle('sel',on);m.setZIndexOffset(on?9999:0);m.getTooltip().getElement()?.classList.toggle('sel',on)}}
 function ringOn(){ring?.remove();ring=null;const p=pl[sel];if(map&&p?.p==2)ring=L.circle(xy(p),{radius:Math.max(70,(p.r||.02)*3456*1.3),color:'#fff',weight:2,dashArray:'6 6',fillColor:'#ff6b93',fillOpacity:.16,interactive:false}).addTo(map)}
 function focusPin(){const p=pl[sel];if(!p||!map)return;map.invalidateSize();map.setView(xy(p),p.p==2?-.9:-.2,{animate:!matchMedia('(prefers-reduced-motion:reduce)').matches});ringOn()}
 const PREC=['Marcador do jogo, posição medida.','No prédio ou local citado pelos guias.','Só a região é conhecida. Procure dentro do círculo.'];
+let assets=null,up=null,ask=null,perr='';
+const photo=id=>{const v=val('foto-'+id);return typeof v=='string'&&/^[\w-]+$/.test(v)?v:''};
+function shot(p){const a=photo(p.id),busyUp=up==p.id,link=p.f||'https://www.google.com/search?udm=2&q='+encodeURIComponent(p.q);
+ return `<div class="shot">${a?`<img src="/_blob/${a}" alt="Sua foto de ${esc(p.t)}">`:''}<div>${a?'':`<b>${p.f?'Captura do jogo no guia desta parte':p.v?'Fachada: '+esc(p.v):'Como é o lugar'}</b><small>${p.f?'Abre a imagem original no PowerPyx.':'Abre a busca de imagens com o nome do lugar.'}</small>`}<div class="acts" style="padding:0"><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${p.f?'Ver foto original':'Buscar fotos'}</a>${assets?`<button class="btn alt" data-foto="${p.id}" ${busyUp?'disabled':''}>${busyUp?'Enviando…':a?'Trocar minha foto':'Pôr minha foto'}</button>${a?`<button class="btn alt" data-nofoto="${p.id}">${ask==p.id?'Toque de novo para apagar':'Apagar foto'}</button>`:''}`:''}</div>${perr?`<p class="bad" role="alert">${esc(perr)}</p>`:''}</div></div>`}
+async function sendPhoto(id,file){up=id;perr='';info();try{const im=await createImageBitmap(file,{imageOrientation:'from-image'}),k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));if(!blob)throw 0;const old=photo(id),r=await assets.upload(blob);set('foto-'+id,r.id);save();if(old)assets.delete(old).catch(()=>{})}
+ catch(e){perr=typeof e?.code=='string'&&e.message?e.message:'Essa foto não foi salva. Tente de novo ou use um JPG ou PNG.'}up=null;if(ui.tab=='mapa')info()}
 const near=p=>lyr().filter(o=>o!=p&&Math.hypot((o.x-p.x)*3456,(o.y-p.y)*4864)<14);
 function info(){const p=pl[sel],nr=p?near(p).slice(0,12):[],s=p&&byId[p.id],t=p?.d||(s&&!s.spoiler&&s.text)||'';
- $('#info').innerHTML=!p?'<p>Toque num pino para ver o que é. Pino tracejado quer dizer que só a região é conhecida.</p>':`<p style="color:var(--dim)">${[p.l=='missao'?`Missão ${num1(p)}, capítulo ${p.c}`:p.l=='extra'?KIND[s.kind]:p.l=='arma'?'Arma rara':'Carta: '+esc(p.s),p.w&&esc(p.w)].filter(Boolean).join(' · ')}</p><h2>${esc(p.t)}</h2>${t?`<p>${esc(t)}</p>`:''}${p.a?`<p class="bad">${esc(p.a)}</p>`:''}<p class="doubt">${PREC[p.p]}</p><div class="acts"><button class="btn" data-pk="${p.id}">${done(p.id)?'Desmarcar':p.l=='carta'||p.l=='arma'?'Peguei':'Feito'}</button>${s?`<button class="btn alt" data-route="${p.id}">Abrir na rota</button>`:''}</div>${nr.length?`<p style="margin-top:16px;font-weight:600">Também aqui</p><div class="row" style="padding-block:8px 2px">${nr.map(o=>`<button class="chip l-${o.l}" style="background:var(--bg)" data-map="${o.id}"><span class="dot"></span>${esc(o.t)}</button>`).join('')}</div>`:''}`}
+ $('#info').innerHTML=!p?'<p>Toque num pino para ver o que é. Pino tracejado quer dizer que só a região é conhecida.</p>':`${shot(p)}<p style="color:var(--dim)">${[p.l=='missao'?`Missão ${num1(p)}, capítulo ${p.c}`:p.l=='extra'?KIND[s.kind]:p.l=='arma'?'Arma rara':'Carta: '+esc(p.s),p.w&&esc(p.w)].filter(Boolean).join(' · ')}</p><h2>${esc(p.t)}</h2>${t?`<p>${esc(t)}</p>`:''}${p.a?`<p class="bad">${esc(p.a)}</p>`:''}<p class="doubt">${PREC[p.p]}</p><div class="acts"><button class="btn" data-pk="${p.id}">${done(p.id)?'Desmarcar':p.l=='carta'||p.l=='arma'?'Peguei':'Feito'}</button>${s?`<button class="btn alt" data-route="${p.id}">Abrir na rota</button>`:''}</div>${nr.length?`<p style="margin-top:16px;font-weight:600">Também aqui</p><div class="row" style="padding-block:8px 2px">${nr.map(o=>`<button class="chip l-${o.l}" style="background:var(--bg)" data-map="${o.id}"><span class="dot"></span>${esc(o.t)}</button>`).join('')}</div>`:''}`}
 function mapList(){const q=norm($('#mq').value),A=lyr().filter(p=>!q||norm([p.t,p.w,p.d,p.s,byId[p.id]?.text].join(' ')).includes(q)),hid=PL.filter(p=>ui.lay.includes(p.l)&&!seen(p)).length;
  $('#mn').textContent=`${A.length} ${A.length==1?'lugar':'lugares'}${hid?`. Mais ${hid} aparecem quando você abrir os próximos capítulos.`:'.'}`;
  $('#ml').innerHTML=A.map(p=>`<button data-map="${p.id}" class="l-${p.l}${done(p.id)?' ok':''}"><i></i><span><b>${esc(p.t)}</b><small>${esc([p.l=='missao'?'Missão, capítulo '+p.c:p.l=='extra'?'Extra':p.l=='arma'?'Arma rara':p.s,p.w].filter(Boolean).join(' · '))}</small></span></button>`).join('')}
@@ -238,9 +248,11 @@ function setGoal(id,v){const g=findGoal(id);set(id,Math.max(0,Math.min(g.total||
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!G)return;const d=b.dataset;
  if(d.tab){ui.tab=d.tab;ui.ch=0;draw()}
  else if(d.ch){ui.ch=+d.ch;draw()}
- else if(d.map){const from=ui.tab;sel=d.map;const p=pl[sel];if(!ui.lay.includes(p.l))ui.lay.push(p.l);ui.tab='mapa';draw();const y=$('#mapa').offsetTop-60;scrollTo({top:y,behavior:from=='mapa'&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});focusPin();$('#t-mapa').focus({preventScroll:true})}
+ else if(d.map){const from=ui.tab;sel=d.map;ask=null;perr='';const p=pl[sel];if(!ui.lay.includes(p.l))ui.lay.push(p.l);ui.tab='mapa';draw();const y=$('#mapa').offsetTop-60;scrollTo({top:y,behavior:from=='mapa'&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});focusPin();$('#t-mapa').focus({preventScroll:true})}
  else if(d.lay){ui.lay=ui.lay.includes(d.lay)?ui.lay.filter(x=>x!=d.lay):[...ui.lay,d.lay];if(sel&&!ui.lay.includes(pl[sel].l)){sel=null;ringOn()}draw()}
  else if(d.hide){ui.hide=!ui.hide;draw()}
+ else if(d.foto){const f=$('#pf');f.value='';f.dataset.id=d.foto;f.click()}
+ else if(d.nofoto){if(ask!=d.nofoto){ask=d.nofoto;info()}else{const a=photo(ask);set('foto-'+ask,'');ask=null;save();info();assets.delete(a).catch(()=>{})}}
  else if(d.pk){const v=!done(d.pk);mark([d.pk],v,v?'Feito: '+pl[d.pk].t:'')}
  else if(d.route){ui.tab='rota';ui.ch=chOf[d.route].n;ui.filt='tudo';open.add(d.route);draw();document.getElementById('i-'+d.route).scrollIntoView({block:'center'})}
  else if(d.filt){ui.filt=d.filt;draw()}
@@ -255,8 +267,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(d.inc||d.dec){const id=d.inc||d.dec,g=findGoal(id);setGoal(id,cnt(g)+(d.inc?g.inc:-g.inc));document.querySelector(`[data-${d.inc?'inc':'dec'}="${id}"]`).focus()}});
 document.addEventListener('toggle',e=>{const id=e.target.dataset?.id;if(id)e.target.open?open.add(id):open.delete(id)},true);
 document.addEventListener('input',e=>{if(e.target.id=='mq')mapList();if(e.target.id=='q'){ui.q=e.target.value;$('#cl').innerHTML=cadList();keep(UI,ui)}});
-document.addEventListener('change',e=>{if(e.target.id?.startsWith('g-'))setGoal(e.target.id,+e.target.value.replace(/\D/g,''))});
+document.addEventListener('change',e=>{if(e.target.id=='pf'&&e.target.files[0])return sendPhoto(e.target.dataset.id,e.target.files[0]);if(e.target.id?.startsWith('g-'))setGoal(e.target.id,+e.target.value.replace(/\D/g,''))});
 async function cloud(){if(!window.claude?.use)return say('Progresso salvo neste aparelho.');
+ claude.use('assets').then(a=>{assets=a;if(a&&ui.tab=='mapa')info()}).catch(()=>{});
  try{const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=u&&await u.id();if(!d||!id)return say('Progresso salvo só neste aparelho.');
   const r=d.doc('data/users/'+id+'/sempressa');
   r.onSnapshot(s=>{if(s.metadata?.fromCache)return;if(!ref){ref=r;say('Progresso ligado à sua conta: abra em outro aparelho e continue.')}merge(s.exists?s.data().items:'{}')},()=>say('Progresso salvo só neste aparelho.'))

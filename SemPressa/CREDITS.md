@@ -4,6 +4,8 @@
   colaboradores (https://github.com/rolux/gtadb.org), licença CC BY 4.0
   (https://creativecommons.org/licenses/by/4.0/). Alterado: dividido em seis partes
   e recomprimido.
+- `data/mission_photos.json`: só links para capturas no PowerPyx, nenhuma imagem
+  copiada. Também veio do GTA 6 Loot Map.
 - `data/mission_points.json`: extraído do GTA 6 Loot Map
   (https://www.npmjs.com/package/gta6-loot-map), sob a licença abaixo.
 

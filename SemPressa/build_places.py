@@ -193,6 +193,50 @@ C("Alexander Avain (azul)", NS, "ltd", "Sala dos funcionários do posto LTD.")
 C("Funny Bones (rosa)", NS, "Hamlet", "No chão do banheiro dos funcionários do posto Globe Oil.")
 C("Nicole", NS, "Hamlet", "Apartamento do alto, à direita, na fileira do meio dos prédios ao sul do presídio.")
 
+# ---- Fotos: f = captura do guia; g = guia de onde ela vem; q = busca de imagens pelo nome do lugar
+PHOTOS = json.loads((HERE / "data/mission_photos.json").read_text())
+PHOTO_ALIAS = {"girls-trip": "girl-s-trip", "cacar-com-o-bret-vogel": "veteran-hunted", "steal-the-zorrusso-for-randy": "clonin-keys-makin-gs",
+               "mr-mangrove-e-o-skunk-ape": "help-kirk-find-mr-mangrove", "kyle-mckittrick": "check-out-mckittrick-farm"}
+VENUE = {
+ "esconda-o-dinheiro-no-assoalho": "Jason's House Key Lento", "pescar-no-pier-de-casa": "Jason's House pier Key Lento", "as-5-revistas-da-casa-do-jason": "Jason's House Key Lento",
+ "a-moto-e-o-caiaque-do-quintal": "Jason's House backyard", "conserte-a-casa-do-jason": "Jason's House Key Lento", "meditar-com-a-lucia": "Jason's House meditation spot",
+ "home-sweet-home": "Jason's House Key Lento", "down-to-earth": "Jason's House Key Lento", "prologue": "Hamlet Correctional prison", "coming-home": "Hamlet Correctional prison",
+ "gone-fishing": "Brian's Boat Works Marina Key Lento", "discharge-time": "Vice City Hospital Rockridge", "what-s-in-the-bag": "Starlet Motel", "coffee-break": "Starlet Motel",
+ "camisa-e-bone-do-rusty-anchor": "Rusty Anchor bar Key Lento", "mergulhar-com-o-kenton": "Island Dreams Boat Charters", "farol-de-belpoint": "Belpoint lighthouse",
+ "a-casa-em-forma-de-domo": "Bobcat Key dome house", "o-dirigivel-thicc-herbie": "Thicc Herbie blimp Maroon Key", "the-final-flush": "The Final Flush Corsair Key",
+ "escultura-triangler": "Triangler sculpture", "o-velho-marinheiro": "Key Lento old sailor bar", "5-colecionaveis-do-motel": "Starlet Motel", "pague-os-us-900-da-linda": "Starlet Motel office",
+ "o-dominator-do-wyman": "Starlet Motel Dominator", "a-escopeta-em-cima-da-cama": "Starlet Motel room", "gellhorn-fun-fair": "Gellhorn Fun Fair", "circles-of-hell": "Circles of Hell garage Port Gellhorn",
+ "o-navio-fantasma-do-farol": "Little Hardin Island lighthouse ghost ship", "mirante-de-kalaga": "Mount Kalaga lookout", "ocean-beach-de-noite": "Ocean Beach at night",
+ "o-notebook-do-apartamento": "Bayside apartment", "as-2-revistas-da-bayside": "Bayside apartment", "muscle-sands": "Muscle Sands Ocean Beach", "o-periscopio-gigante": "Downtown Vice City periscope sculpture",
+ "o-ninho-no-topo-da-antena": "Bluegrass radio mast nest", "o-manobrista-do-y-hotel": "Y Hotel valet", "sunset": "Y Hotel", "fully-catered": "Tisha-Wocka Flea Market",
+ "vcia-takedown": "Raul planning room Stockyard", "honest-abe": "Lucretia Law Firm", "unfinished-business": "Lucretia Law Firm", "skyline-na-hora-azul": "Vice City skyline sunset",
+ "arma-kingfishers-w-22": "Fishing Shacks Wetman Bay", "arma-kingfishers-laird-350": "Manatee Motel", "arma-crabshack-vf5": "Pelican Valley research outpost boathouse",
+ "arma-marabunta-grande-kz-59": "Nova Auto Junkyard Hamlet", "arma-la-polilla-kz-56": "Palmer Fishing Warehouse", "arma-scrapper-vf5c": "La Cascara Motel", "arma-stoner-k17-mcd": "Big Day Motel Ambrosia",
+ "arma-final-chapter-kvga-12": "Final Chapter warehouse Ambrosia", "arma-hellspawn-comshot-12": "Circles of Hell garage Port Gellhorn", "arma-san4san-k17": "Sound4Sound Studio Stockyard",
+ "arma-iron-oak-wcr1": "Iron & Oak store", "arma-little-cuba-hind": "Martez Empeños Little Cuba", "arma-guardia-brothers-fra": "Casa Guardia Little Cuba", "arma-low-point-nipper-38": "Payday Loans Little Cuba",
+ "arma-guardian-es18": "Saber Shipping Yard Balsero", "arma-guardia-brothers-vf5": "Saber Shipping Balsero", "arma-conspiracist-type-9-e-h-at": "Balsero conspiracist bunker trailer",
+ "arma-chromium-w-10": "La Perle Trap House", "arma-san4san-kz-59": "Janjak's Garage La Perle", "arma-ptt-youngin-k17": "Kamar Devon Community Center", "arma-bruiser-super400": "Vice City Gun & Pawn",
+ "arma-cargo-h-l-38": "Port Vice City yellow Scoop container", "arma-mercenary-lmg-6": "Port Vice City orange Scoop container", "arma-gutterball-moreland-850": "Starlet Motel",
+}
+CARD_VENUE = {
+ "Aimie": "Rusty Anchor bar", "Harley": "Delights Cabaret", "Vicki": "Starlet Motel office", "Lexi Campbell (ouro)": "Gellhorn Drive-In", "Zaria “RI RI” Luckett (prata)": "Moses garage Port Gellhorn train",
+ "Vanessa (ouro)": "Uncle Jack's Liquor Bayside", "Jemila (vermelho)": "Lisette Food Store", "Kelly (roxo)": "Vice Seven Condominiums", "Kadisha (roxo)": "Starlet Motel", "Boris (bronze)": "247 Xero Atlantic Ave Washington Beach",
+ "Skyla": "Velvet Palm Executive Motel", "Angel (prata)": "Dome Depot Big Pine", "Angel (bronze)": "Blue Shell Oyster Farms", "Bambi": "Ciao Mangione Ocean Beach", "Diagnosis (azul)": "Pawn Stash La Perle",
+ "Wokester (azul)": "Wonder Whale Key Lento", "Right Wing vs Left Wing (vermelho)": "Gellhorn Fun Fair", "Marquise Bernard": "Island Dreams Boat Charters", "Quinton Allen (prata)": "Jackson's Tire Co Ambrosia",
+ "Lupin Juarez": "Rusty Anchor trailer", "Christian Freeman (prata)": "Gellhorn Drive-In billboard", "Bryson Powers": "Starlet Motel laundry", "Otis Adams": "VCIA airport terminal", "Kyle Lewicki (laranja)": "Hair By Clair Capri",
+ "Dylan Ezequiel Mack Jr. (ouro)": "Amphitrite Apartments", "Victor Maravilla": "Starlet Motel", "Alexander Avain (azul)": "LTD gas station Hamlet", "Funny Bones (rosa)": "Globe Oil Hamlet", "Christel (vermelho)": "Tyrone building La Perle",
+}
+used = set()
+for p in pins:
+    ph = PHOTOS.get(PHOTO_ALIAS.get(p["id"], p["id"]))
+    if ph: p["f"], p["g"] = ph
+    v = CARD_VENUE.get(p["t"]) if p["l"] == "carta" else VENUE.get(p["id"])
+    if v: used.add(p["t"] if p["l"] == "carta" else p["id"]); p["v"] = v
+    base = p["t"].split(" (")[0]
+    p["q"] = "GTA 6 " + (v or {"missao": base + " mission start location", "arma": base + " location", "carta": base + " card location"}.get(p["l"], base + " location"))
+assert not (set(VENUE) | set(CARD_VENUE)) - used, (set(VENUE) | set(CARD_VENUE)) - used
+print("com captura do guia:", sum("f" in p for p in pins), "| busca pelo nome do prédio:", sum("v" in p and "f" not in p for p in pins), "| busca pelo item:", sum("v" not in p and "f" not in p for p in pins))
+
 seen = set()
 by = {}
 for p in pins:
