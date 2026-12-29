@@ -99,6 +99,10 @@ final class Progress: ObservableObject {
     }
 
     let guide = Guide.load()
+    let places = Place.load()
+    let placeByID: [String: Place]
+    /// Pino que o mapa deve abrir quando aparecer.
+    @Published var mapTarget: String? = ProcessInfo.processInfo.environment["START_PLACE"]
     @Published private(set) var saved: Saved { didSet { persist() } }
     @Published var undo: (text: String, state: Saved)?
 
@@ -108,6 +112,7 @@ final class Progress: ObservableObject {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        placeByID = Dictionary(uniqueKeysWithValues: places.map { ($0.id, $0) })
         saved = defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(Saved.self, from: $0) } ?? Saved()
         titles = Dictionary(uniqueKeysWithValues: guide.chapters.flatMap(\.steps).map { ($0.id, $0.title) })
     }
@@ -133,6 +138,20 @@ final class Progress: ObservableObject {
             saved.done.insert(s.id)
             undo = ("Feito: \(s.title)", before)
         }
+    }
+
+    func toggle(_ p: Place) {
+        let before = saved
+        if saved.done.remove(p.id) == nil {
+            saved.done.insert(p.id)
+            undo = ("Feito: \(p.t)", before)
+        }
+    }
+
+    /// Missões e extras de capítulos fechados ficam fora do mapa.
+    func isVisible(_ p: Place) -> Bool {
+        guard let n = p.c, let chapter = guide.chapters.first(where: { $0.n == n }) else { return true }
+        return isOpen(chapter)
     }
 
     func skip(_ s: Step) {

@@ -17,7 +17,7 @@ jobs:
         working-directory: SemPressa
         run: |
           set -o pipefail
-          python3 build_guide.py && git diff --exit-code -- SemPressa/guide.json
+          python3 build_places.py && git diff --exit-code -- SemPressa/guide.json SemPressa/places.json
           xcodebuild -project SemPressa.xcodeproj -target SemPressa -sdk iphonesimulator \
             -configuration Debug SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO build | tail -60
       - name: Abrir no simulador
@@ -27,11 +27,15 @@ jobs:
           xcrun simctl bootstatus "$ID" -b
           xcrun simctl install "$ID" build/Debug-iphonesimulator/SemPressa.app
           mkdir shots
-          for t in rota extras cem; do
+          for t in rota mapa extras cem; do
             SIMCTL_CHILD_START_TAB=$t xcrun simctl launch --terminate-running-process "$ID" lgsbrandao.SemPressa
             sleep 8
             xcrun simctl io "$ID" screenshot shots/$t.png
           done
+          # Abre uma ficha com foto direto no mapa.
+          SIMCTL_CHILD_START_TAB=mapa SIMCTL_CHILD_START_PLACE=pipework xcrun simctl launch --terminate-running-process "$ID" lgsbrandao.SemPressa
+          sleep 12
+          xcrun simctl io "$ID" screenshot shots/lugar.png
           # Falha se o app tiver fechado sozinho.
           xcrun simctl spawn "$ID" launchctl list | grep SemPressa
       - uses: actions/upload-artifact@v4

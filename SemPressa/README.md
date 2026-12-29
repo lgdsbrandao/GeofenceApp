@@ -22,7 +22,7 @@ O progresso continua salvo.
 Edite `build_guide.py` e rode `python3 build_guide.py`. Ele valida os prazos e
 gera `SemPressa/guide.json`, usado pelo app e pela página em `web/`.
 
-## Mapa (só na web)
+## Mapa
 
-`python3 build_places.py` gera `web/places.json`. Cada pino diz se a posição é o
+`python3 build_places.py` gera `SemPressa/places.json`, usado pelo app e pela web. Cada pino diz se a posição é o
 marcador do jogo, um local citado ou só a região. Os créditos estão em `CREDITS.md`.

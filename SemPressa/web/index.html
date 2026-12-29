@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Sem pressa em Leonida</title>
-<meta name="claude:search" content="Guia interativo de GTA VI em português, capítulo por capítulo, que intercala missões, missões paralelas, segredos, itens perdíveis e passeios numa rota só. A pessoa marca o que já fez, vê o que vai perder antes de cada ponto sem volta e conta o progresso dos 100%. Visual de pôr do sol em Miami com palmeiras e mar. Tem um mapa com pinos de missões, armas raras e cartas colecionáveis. Também: checklist, mapa interativo, walkthrough, tracker de GTA 6.">
+<meta name="claude:search" content="Guia interativo de GTA VI em português, capítulo por capítulo, que intercala missões, missões paralelas, segredos, itens perdíveis e passeios numa rota só. A pessoa marca o que já fez, vê o que vai perder antes de cada ponto sem volta e conta o progresso dos 100%. Visual de pôr do sol em Miami com palmeiras e mar. Tem foto dos lugares e um mapa com pinos de missões, armas raras e cartas colecionáveis. Também: checklist, mapa interativo, walkthrough, tracker de GTA 6.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -92,7 +92,11 @@ header.low{height:150px}header.low h1{font-size:30px}
 #info .btn{background:var(--pink);color:var(--on)}#info .btn.alt{background:none;box-shadow:inset 0 0 0 2px var(--line);color:var(--ink)}
 #info{scroll-margin:64px 0 12px}.shot{margin:-16px -18px 14px;border-radius:18px 18px 0 0;overflow:hidden;background:#1a0d22}
 .shot img{display:block;width:100%;max-height:min(60vh,560px);object-fit:cover}.shot div{padding:16px 18px}.shot b{display:block;font-weight:600}.shot small{display:block;color:var(--dim);font-size:14px;line-height:1.4}
-.shot .acts{margin-top:10px!important}.shot a.btn{display:inline-flex;align-items:center;text-decoration:none;background:var(--aqua)!important}
+.shot .acts{margin-top:10px!important}.ph{display:block;width:100%;padding:0;line-height:0;position:relative;background:#120817}.ph img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.ph.off{padding:22px 16px;line-height:1.4;color:var(--dim)}
+.body .ph{border-radius:12px;overflow:hidden;margin:4px 0 12px;max-width:640px}
+#big{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0b0510;overflow:auto}#big::backdrop{background:#0b0510}
+#big img{display:block;margin:auto;width:100%;height:100%;object-fit:contain}#big.in1 img{width:auto;height:auto;max-width:none;max-height:none;min-width:200vw}
+#big button{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;min-height:44px;padding:0 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700}
 #info .bad{color:#ff9db8;font-weight:600;margin-top:8px}
 .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px}
 .plist button{width:100%;padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}.plist i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}.plist .l-missao i{border-radius:4px}
@@ -119,6 +123,7 @@ header.low{height:150px}header.low h1{font-size:30px}
 <button role="tab" data-tab="rota" id="t-rota">Rota</button><button role="tab" data-tab="mapa" id="t-mapa">Mapa</button><button role="tab" data-tab="caderno" id="t-caderno">Extras</button><button role="tab" data-tab="cem" id="t-cem">100%</button>
 </div></nav>
 <main class="in" id="main"></main>
+<dialog id="big" aria-label="Foto ampliada"><img alt=""><button data-shut="1">Fechar</button></dialog>
 <section class="in" id="mapa" aria-label="Mapa de Leonida" hidden>
 <div class="row" id="lay"></div>
 <div id="box"><div id="map"></div></div>
@@ -126,7 +131,7 @@ header.low{height:150px}header.low h1{font-size:30px}
 <input type="search" id="mq" placeholder="Buscar missão, arma, carta ou bairro" aria-label="Buscar no mapa">
 <p class="note" id="mn"></p><div class="plist" id="ml"></div>
 </section>
-<footer class="in"><h2 style="font-size:22px;color:var(--ink)">De onde veio</h2><p class="note">Guia de fã, sem ligação com a Rockstar. O conteúdo foi montado a partir de resumos de busca destes guias em 29/12/2026. A ordem das paradas é sugestão. Só os prazos são do jogo. Os nomes das missões estão em inglês.</p><p class="note">Mapa: <a href="https://gtadb.org">YANIS, GTA VI Mapping Community, gtadb.org e colaboradores</a>, licença <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recortado e recomprimido. Marcadores de missão: <a href="https://www.npmjs.com/package/gta6-loot-map">GTA 6 Loot Map</a>, de The Ihtisham (MIT). Armas e cartas: posições montadas a partir de descrições dos guias.</p><ul id="src"></ul><p id="sync" class="note"></p></footer>
+<footer class="in"><h2 style="font-size:22px;color:var(--ink)">De onde veio</h2><p class="note">Guia de fã, sem ligação com a Rockstar. O conteúdo foi montado a partir de resumos de busca destes guias em 29/12/2026. A ordem das paradas é sugestão. Só os prazos são do jogo. Os nomes das missões estão em inglês.</p><p class="note">Mapa: <a href="https://gtadb.org">YANIS, GTA VI Mapping Community, gtadb.org e colaboradores</a>, licença <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recortado e recomprimido. Marcadores de missão: <a href="https://www.npmjs.com/package/gta6-loot-map">GTA 6 Loot Map</a>, de The Ihtisham (MIT). Armas e cartas: posições montadas a partir de descrições dos guias. Fotos: capturas de GTA VI (Rockstar Games) feitas pelo <a href="https://www.powerpyx.com">PowerPyx</a>.</p><ul id="src"></ul><p id="sync" class="note"></p></footer>
 <div id="toast" role="status" hidden><span></span><button>Desfazer</button></div>
 <script>
 {
@@ -139,7 +144,7 @@ const KEY='sempressa.v1',UI='sempressa.ui';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 // Cada registro é [valor, carimbo]. Vence o mais novo, então dois aparelhos se juntam sem apagar nada.
 let st=load(KEY,{}),ui=Object.assign({tab:'rota',ch:0,filt:'tudo',ek:'tudo',q:'',lay:['missao','arma','carta'],hide:false},load(UI,{}));
-let G,PL=[],pl={},sel=null,map=null,mk={},ring=null,byId={},chOf={},open=new Set,db=null,ref=null,timer=0,busy=false,dirty=false;
+let G,PI={},PL=[],pl={},sel=null,map=null,mk={},ring=null,byId={},chOf={},open=new Set,db=null,ref=null,timer=0,busy=false,dirty=false;
 const val=id=>st[id]?.[0],done=id=>val(id)===true;
 const set=(id,v)=>{st[id]=[v,Math.max(Date.now(),(st[id]?.[1]||0)+1)]};
 const save=()=>{keep(KEY,st);dirty=true;clearTimeout(timer);timer=setTimeout(push,900)};
@@ -170,7 +175,7 @@ function item(s,where){const c=chOf[s.id],d=done(s.id),w=s.kind=='missao'&&!d?pe
  <div class="body">${s.spoiler?`<details><summary><b>Toque para ver. É spoiler do final.</b></summary><p>${esc(s.text)}</p></details>`:s.text?`<p>${esc(s.text)}</p>`:s.kind=='missao'?'<p>Missão da história. Sem spoiler do que acontece.</p>':''}
  ${f.length?`<dl>${f.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:''}
  ${s.duvida?`<p class="doubt">Fontes divergem: ${esc(s.duvida)}</p>`:''}
- ${s.kind=='missao'&&!d?`<button class="lite" data-upto="${s.id}">Já passei daqui: marcar as missões até esta</button>`:''}${pl[s.id]?`<button class="lite" data-map="${s.id}">Ver no mapa: ${esc(place(pl[s.id]))}</button>`:''}</div></details>${pl[s.id]?`<button class="pin" data-map="${s.id}" aria-label="Ver ${esc(s.title)} no mapa">${PIN}</button>`:''}
+ ${s.kind=='missao'&&!d?`<button class="lite" data-upto="${s.id}">Já passei daqui: marcar as missões até esta</button>`:''}${pl[s.id]&&!s.spoiler&&pics(pl[s.id])[0]?pic(pics(pl[s.id])[0]):''}${pl[s.id]?`<button class="lite" data-map="${s.id}">Ver no mapa: ${esc(place(pl[s.id]))}</button>`:''}</div></details>${pl[s.id]?`<button class="pin" data-map="${s.id}" aria-label="Ver ${esc(s.title)} no mapa">${PIN}</button>`:''}
  ${w.length?`<div class="warn"><b>${w.length==1?'Falta 1 coisa':'Faltam '+w.length+' coisas'} com prazo nesta missão</b><ul>${w.map(x=>`<li><button data-go="${x.id}">${esc(x.title)}</button></li>`).join('')}</ul></div>`:''}</li>`}
 function rota(){const c=chap(),cur=current();
  const chips=G.chapters.map(x=>`<button class="chip" data-ch="${x.n}" aria-pressed="${x==c}">${x.n==6?'Pós-jogo':'Capítulo '+x.n}</button>`).join('');
@@ -200,21 +205,30 @@ function loadMap(){if(map||loadMap.on)return;loadMap.on=1;
 function marks(){if(!map)return;const L1=lyr();if(sel&&!L1.includes(pl[sel])&&pl[sel])L1.push(pl[sel]);const keepIds=new Set(L1.map(p=>p.id));
  for(const id in mk)if(!keepIds.has(id)){mk[id].remove();delete mk[id]}
  for(const p of L1){let m=mk[p.id];if(!m){m=mk[p.id]=L.marker(xy(p),{title:p.t,alt:p.t,icon:L.divIcon({className:'mk l-'+p.l,html:`<i>${num1(p)}</i>`,iconSize:[32,32]})}).addTo(map);
-   const s=document.createElement('span');s.textContent=p.t;m.bindTooltip(s,{permanent:true,direction:'right',offset:[12,0],className:'nm-t'}).on('click',()=>{sel=p.id;ask=null;perr='';marks();info();ringOn();$('#info').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}
+   const s=document.createElement('span');s.textContent=p.t;m.bindTooltip(s,{permanent:true,direction:'right',offset:[12,0],className:'nm-t'}).on('click',()=>{sel=p.id;ask=null;perr='';view=0;marks();info();ringOn();$('#info').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}
   const e=m.getElement(),on=p.id==sel;e.classList.toggle('area',p.p==2);e.classList.toggle('ok',done(p.id));e.classList.toggle('sel',on);m.setZIndexOffset(on?9999:0);m.getTooltip().getElement()?.classList.toggle('sel',on)}}
 function ringOn(){ring?.remove();ring=null;const p=pl[sel];if(map&&p?.p==2)ring=L.circle(xy(p),{radius:Math.max(70,(p.r||.02)*3456*1.3),color:'#fff',weight:2,dashArray:'6 6',fillColor:'#ff6b93',fillOpacity:.16,interactive:false}).addTo(map)}
 function focusPin(){const p=pl[sel];if(!p||!map)return;map.invalidateSize();map.setView(xy(p),p.p==2?-.9:-.2,{animate:!matchMedia('(prefers-reduced-motion:reduce)').matches});ringOn()}
 const PREC=['Marcador do jogo, posição medida.','No prédio ou local citado pelos guias.','Só a região é conhecida. Procure dentro do círculo.'];
 let assets=null,up=null,ask=null,perr='';
 const photo=id=>{const v=val('foto-'+id);return typeof v=='string'&&/^[\w-]+$/.test(v)?v:''};
-function shot(p){const a=photo(p.id),busyUp=up==p.id,link=p.f||'https://www.google.com/search?udm=2&q='+encodeURIComponent(p.q);
- return `<div class="shot">${a?`<img src="/_blob/${a}" alt="Sua foto de ${esc(p.t)}">`:''}<div>${a?'':`<b>${p.f?'Captura do jogo no guia desta parte':p.v?'Fachada: '+esc(p.v):'Como é o lugar'}</b><small>${p.f?'Abre a imagem original no PowerPyx.':'Abre a busca de imagens com o nome do lugar.'}</small>`}<div class="acts" style="padding:0"><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${p.f?'Ver foto original':'Buscar fotos'}</a>${assets?`<button class="btn alt" data-foto="${p.id}" ${busyUp?'disabled':''}>${busyUp?'Enviando…':a?'Trocar minha foto':'Pôr minha foto'}</button>${a?`<button class="btn alt" data-nofoto="${p.id}">${ask==p.id?'Toque de novo para apagar':'Apagar foto'}</button>`:''}`:''}</div>${perr?`<p class="bad" role="alert">${esc(perr)}</p>`:''}</div></div>`}
+// As fotos vêm em pacotes JSON (base64). Cada pacote só é baixado quando uma foto dele aparece.
+const packs={},pack=n=>packs[n]??=get(`fotos/${n}.json`).catch(e=>{delete packs[n];throw e});
+async function fill(root){for(const m of root.querySelectorAll('img[data-n]')){if(m.src||m.closest('details:not([open])'))continue;const n=m.dataset.n;
+ pack(PI[n]).then(o=>{m.src='data:image/webp;base64,'+o[n]}).catch(()=>noPic(m))}}
+function noPic(m){const b=m.closest('.ph');if(b){b.classList.add('off');b.disabled=true;b.textContent='A foto não carregou. Abra o lugar de novo para tentar.'}}
+const file=n=>n;
+const pics=p=>{const u=photo(p.id);return [u&&['Minha foto','/_blob/'+u,'Sua foto de '+p.t],p.f&&['Lugar',file(p.f),'Captura do jogo: '+p.t],p.m&&['Mapa do jogo',file(p.m),'Mapa do jogo com o ponto de '+p.t]].filter(Boolean)};
+const pic=x=>`<button class="ph" data-zoom="1" aria-label="Ampliar: ${esc(x[2])}"><img ${x[1].startsWith('/_blob/')?'src':'data-n'}="${esc(x[1])}" alt="${esc(x[2])}" width="1200" height="675"></button>`;
+let view=0;
+function shot(p){const L=pics(p),i=Math.min(view,L.length-1),up1=up==p.id,mine=!!photo(p.id);
+ return `<div class="shot">${L.length?pic(L[i]):''}<div>${L.length?'':'<b>Ainda sem foto deste lugar</b>'}<div class="acts" style="padding:0;margin:0!important">${L.length>1?L.map((x,k)=>`<button class="chip" style="background:${k==i?'':'var(--card)'}" data-view="${k}" aria-pressed="${k==i}">${x[0]}</button>`).join(''):''}${assets?`<button class="btn alt" data-foto="${p.id}" ${up1?'disabled':''}>${up1?'Enviando…':mine?'Trocar minha foto':'Pôr minha foto'}</button>${mine?`<button class="btn alt" data-nofoto="${p.id}">${ask==p.id?'Toque de novo para apagar':'Apagar foto'}</button>`:''}`:''}</div>${perr?`<p class="bad" role="alert">${esc(perr)}</p>`:''}</div></div>`}
 async function sendPhoto(id,file){up=id;perr='';info();try{const im=await createImageBitmap(file,{imageOrientation:'from-image'}),k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));if(!blob)throw 0;const old=photo(id),r=await assets.upload(blob);set('foto-'+id,r.id);save();if(old)assets.delete(old).catch(()=>{})}
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));if(!blob)throw 0;const old=photo(id),r=await assets.upload(blob);set('foto-'+id,r.id);view=0;save();if(old)assets.delete(old).catch(()=>{})}
  catch(e){perr=typeof e?.code=='string'&&e.message?e.message:'Essa foto não foi salva. Tente de novo ou use um JPG ou PNG.'}up=null;if(ui.tab=='mapa')info()}
 const near=p=>lyr().filter(o=>o!=p&&Math.hypot((o.x-p.x)*3456,(o.y-p.y)*4864)<14);
 function info(){const p=pl[sel],nr=p?near(p).slice(0,12):[],s=p&&byId[p.id],t=p?.d||(s&&!s.spoiler&&s.text)||'';
- $('#info').innerHTML=!p?'<p>Toque num pino para ver o que é. Pino tracejado quer dizer que só a região é conhecida.</p>':`${shot(p)}<p style="color:var(--dim)">${[p.l=='missao'?`Missão ${num1(p)}, capítulo ${p.c}`:p.l=='extra'?KIND[s.kind]:p.l=='arma'?'Arma rara':'Carta: '+esc(p.s),p.w&&esc(p.w)].filter(Boolean).join(' · ')}</p><h2>${esc(p.t)}</h2>${t?`<p>${esc(t)}</p>`:''}${p.a?`<p class="bad">${esc(p.a)}</p>`:''}<p class="doubt">${PREC[p.p]}</p><div class="acts"><button class="btn" data-pk="${p.id}">${done(p.id)?'Desmarcar':p.l=='carta'||p.l=='arma'?'Peguei':'Feito'}</button>${s?`<button class="btn alt" data-route="${p.id}">Abrir na rota</button>`:''}</div>${nr.length?`<p style="margin-top:16px;font-weight:600">Também aqui</p><div class="row" style="padding-block:8px 2px">${nr.map(o=>`<button class="chip l-${o.l}" style="background:var(--bg)" data-map="${o.id}"><span class="dot"></span>${esc(o.t)}</button>`).join('')}</div>`:''}`}
+ $('#info').innerHTML=!p?'<p>Toque num pino para ver o que é. Pino tracejado quer dizer que só a região é conhecida.</p>':`${shot(p)}<p style="color:var(--dim)">${[p.l=='missao'?`Missão ${num1(p)}, capítulo ${p.c}`:p.l=='extra'?KIND[s.kind]:p.l=='arma'?'Arma rara':'Carta: '+esc(p.s),p.w&&esc(p.w)].filter(Boolean).join(' · ')}</p><h2>${esc(p.t)}</h2>${t?`<p>${esc(t)}</p>`:''}${p.a?`<p class="bad">${esc(p.a)}</p>`:''}<p class="doubt">${p.p==2&&p.m?'O pino mostra só a região. O ponto certo está na aba "Mapa do jogo", acima.':PREC[p.p]}</p><div class="acts"><button class="btn" data-pk="${p.id}">${done(p.id)?'Desmarcar':p.l=='carta'||p.l=='arma'?'Peguei':'Feito'}</button>${s?`<button class="btn alt" data-route="${p.id}">Abrir na rota</button>`:''}</div>${nr.length?`<p style="margin-top:16px;font-weight:600">Também aqui</p><div class="row" style="padding-block:8px 2px">${nr.map(o=>`<button class="chip l-${o.l}" style="background:var(--bg)" data-map="${o.id}"><span class="dot"></span>${esc(o.t)}</button>`).join('')}</div>`:''}`;fill($('#info'))}
 function mapList(){const q=norm($('#mq').value),A=lyr().filter(p=>!q||norm([p.t,p.w,p.d,p.s,byId[p.id]?.text].join(' ')).includes(q)),hid=PL.filter(p=>ui.lay.includes(p.l)&&!seen(p)).length;
  $('#mn').textContent=`${A.length} ${A.length==1?'lugar':'lugares'}${hid?`. Mais ${hid} aparecem quando você abrir os próximos capítulos.`:'.'}`;
  $('#ml').innerHTML=A.map(p=>`<button data-map="${p.id}" class="l-${p.l}${done(p.id)?' ok':''}"><i></i><span><b>${esc(p.t)}</b><small>${esc([p.l=='missao'?'Missão, capítulo '+p.c:p.l=='extra'?'Extra':p.l=='arma'?'Arma rara':p.s,p.w].filter(Boolean).join(' · '))}</small></span></button>`).join('')}
@@ -239,7 +253,7 @@ function head(){const c=ui.tab=='rota'?chap():current(),o=isOpen(c),n=c.steps.fi
 function draw(){const a=document.activeElement,fid=a?.id,fck=a?.dataset?.ck,sel=a?.selectionStart;
  document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab==ui.tab));
  const sc=[...document.querySelectorAll('#main .row')].map(r=>r.scrollLeft);
- const M=ui.tab=='mapa';$('#mapa').hidden=!M;$('header').classList.toggle('low',M);const sl=$('#lay').scrollLeft;$('#main').innerHTML=M?'':{rota,caderno,cem}[ui.tab]();if(M){mapTab();$('#lay').scrollLeft=sl}head();keep(UI,ui);
+ const M=ui.tab=='mapa';$('#mapa').hidden=!M;$('header').classList.toggle('low',M);const sl=$('#lay').scrollLeft;$('#main').innerHTML=M?'':{rota,caderno,cem}[ui.tab]();if(M){mapTab();$('#lay').scrollLeft=sl}else fill($('#main'));head();keep(UI,ui);
  document.querySelectorAll('#main .row').forEach((r,i)=>r.scrollLeft=sc[i]||0);
  const f=fid&&fid!='main'?document.getElementById(fid):fck?document.querySelector(`.route [data-ck="${fck}"]`):null;
  if(f){f.focus({preventScroll:true});if(f.type=='search')try{f.setSelectionRange(sel,sel)}catch{}}}
@@ -248,9 +262,12 @@ function setGoal(id,v){const g=findGoal(id);set(id,Math.max(0,Math.min(g.total||
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!G)return;const d=b.dataset;
  if(d.tab){ui.tab=d.tab;ui.ch=0;draw()}
  else if(d.ch){ui.ch=+d.ch;draw()}
- else if(d.map){const from=ui.tab;sel=d.map;ask=null;perr='';const p=pl[sel];if(!ui.lay.includes(p.l))ui.lay.push(p.l);ui.tab='mapa';draw();const y=$('#mapa').offsetTop-60;scrollTo({top:y,behavior:from=='mapa'&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});focusPin();$('#t-mapa').focus({preventScroll:true})}
+ else if(d.map){const from=ui.tab;sel=d.map;ask=null;perr='';view=0;const p=pl[sel];if(!ui.lay.includes(p.l))ui.lay.push(p.l);ui.tab='mapa';draw();const y=$('#mapa').offsetTop-60;scrollTo({top:y,behavior:from=='mapa'&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});focusPin();$('#t-mapa').focus({preventScroll:true})}
  else if(d.lay){ui.lay=ui.lay.includes(d.lay)?ui.lay.filter(x=>x!=d.lay):[...ui.lay,d.lay];if(sel&&!ui.lay.includes(pl[sel].l)){sel=null;ringOn()}draw()}
  else if(d.hide){ui.hide=!ui.hide;draw()}
+ else if(d.zoom){const D=$('#big'),m=D.querySelector('img');const o=b.querySelector('img');if(!o.src)return;m.src=o.src;m.alt=o.alt;D.classList.remove('in1');D.showModal()}
+ else if(d.shut)$('#big').close()
+ else if(d.view){view=+d.view;info();$(`#info [data-view="${d.view}"]`).focus({preventScroll:true})}
  else if(d.foto){const f=$('#pf');f.value='';f.dataset.id=d.foto;f.click()}
  else if(d.nofoto){if(ask!=d.nofoto){ask=d.nofoto;info()}else{const a=photo(ask);set('foto-'+ask,'');ask=null;save();info();assets.delete(a).catch(()=>{})}}
  else if(d.pk){const v=!done(d.pk);mark([d.pk],v,v?'Feito: '+pl[d.pk].t:'')}
@@ -265,8 +282,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   ui.ch=chOf[d.upto].n;mark(ids,true,ids.length==1?'1 missão marcada':ids.length+' missões marcadas')}
  else if(d.go){open.add(d.go);if(!document.getElementById('i-'+d.go))ui.filt='tudo';draw();const el=document.getElementById('i-'+d.go);el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});el.querySelector('.ck').focus({preventScroll:true})}
  else if(d.inc||d.dec){const id=d.inc||d.dec,g=findGoal(id);setGoal(id,cnt(g)+(d.inc?g.inc:-g.inc));document.querySelector(`[data-${d.inc?'inc':'dec'}="${id}"]`).focus()}});
-document.addEventListener('toggle',e=>{const id=e.target.dataset?.id;if(id)e.target.open?open.add(id):open.delete(id)},true);
-document.addEventListener('input',e=>{if(e.target.id=='mq')mapList();if(e.target.id=='q'){ui.q=e.target.value;$('#cl').innerHTML=cadList();keep(UI,ui)}});
+$('#big').addEventListener('click',e=>{const D=e.currentTarget;if(e.target.tagName=='IMG'){D.classList.toggle('in1');if(D.classList.contains('in1'))D.scrollTo((D.scrollWidth-D.clientWidth)/2,(D.scrollHeight-D.clientHeight)/2)}});
+document.addEventListener('error',e=>{if(e.target.tagName=='IMG')noPic(e.target)},true);
+document.addEventListener('toggle',e=>{const id=e.target.dataset?.id;if(id){e.target.open?open.add(id):open.delete(id);if(e.target.open)fill(e.target)}},true);
+document.addEventListener('input',e=>{if(e.target.id=='mq')mapList();if(e.target.id=='q'){ui.q=e.target.value;$('#cl').innerHTML=cadList();fill($('#cl'));keep(UI,ui)}});
 document.addEventListener('change',e=>{if(e.target.id=='pf'&&e.target.files[0])return sendPhoto(e.target.dataset.id,e.target.files[0]);if(e.target.id?.startsWith('g-'))setGoal(e.target.id,+e.target.value.replace(/\D/g,''))});
 async function cloud(){if(!window.claude?.use)return say('Progresso salvo neste aparelho.');
  claude.use('assets').then(a=>{assets=a;if(a&&ui.tab=='mapa')info()}).catch(()=>{});
@@ -275,7 +294,7 @@ async function cloud(){if(!window.claude?.use)return say('Progresso salvo neste 
   r.onSnapshot(s=>{if(s.metadata?.fromCache)return;if(!ref){ref=r;say('Progresso ligado à sua conta: abra em outro aparelho e continue.')}merge(s.exists?s.data().items:'{}')},()=>say('Progresso salvo só neste aparelho.'))
  }catch{say('Progresso salvo só neste aparelho.')}}
 const get=u=>fetch(u).then(r=>r.json());
-Promise.all([get('guide.json'),get('places.json').catch(()=>[])]).then(([j,q])=>{G=j;PL=q;for(const p of q)pl[p.id]=p;for(const c of G.chapters)for(const s of c.steps){byId[s.id]=s;chOf[s.id]=c}
+Promise.all([get('guide.json'),get('places.json').catch(()=>[]),get('fotos/index.json').catch(()=>({}))]).then(([j,q,x])=>{G=j;PL=q;PI=x;for(const p of q)pl[p.id]=p;for(const c of G.chapters)for(const s of c.steps){byId[s.id]=s;chOf[s.id]=c}
  $('#src').innerHTML=G.sources.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('');draw();cloud()}).catch(()=>{$('#ttl').textContent='Não carregou';$('#sub').textContent='Recarregue a página para tentar de novo.'});
 }
 </script></body></html>

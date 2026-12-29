@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera web/places.json: os pinos do mapa. x e y vão de 0 a 1 (oeste-leste, norte-sul).
+"""Gera SemPressa/places.json: os pinos do mapa. x e y vão de 0 a 1 (oeste-leste, norte-sul).
 
 Precisão (p): 0 = marcador do jogo medido, 1 = lugar ou prédio citado, 2 = só o bairro ou a região.
 """
@@ -28,7 +28,7 @@ L = {"casa": (.5705, .8238), "anchor": (.5764, .8097), "marina": (.5559, .8406),
  "delights": (.2807, .3549), "drivein": (.2655, .3351), "kingpin": (.2797, .3738), "presidio": (.547, .686), "ltd": (.555, .7254),
  "joh": (.6911, .4781), "hospital": (.665, .4928), "raul": (.7158, .4455), "bayside_ap": (.7076, .4685), "abe": (.7021, .5217),
  "sands": (.887, .5195), "farol": (.7885, .213), "southpoint": (.5399, .7667), "mastro": (.5568, .66), "cottonmouth": (.489, .7856),
- "flea": (.539, .503), "terminal": (.572, .585), "vma": (.87, .464), "jacob": (.6641, .2059), "kenton": (.5959, .8256), "boxe": (.8435, .4487),
+ "flea": (.539, .503), "terminal": (.572, .585), "vma": (.87, .464), "jacob": (.6641, .2059), "kenton": (.5959, .8256), "boxe": (.8432, .4414),
  "mccfarm": (.453, .3244), "muds": (.3926, .3086), "leaf": (.7825, .4117), "belpoint": (.1663, .5581), "blimp": (.4201, .8904), "torre_kl": (.5558, .8367)}
 
 pins, areas_used = [], {}
@@ -51,19 +51,19 @@ def pin(layer, id, title, where, text="", *, set="", ch=0, warn=""):
 # ---- Missões e extras da rota: id igual ao do guia, então marcar num lugar marca no outro
 WHERE = {
  "prologue": "presidio", "gone-fishing": "marina", "gear-up": "Key Lento", "just-a-scratch": "Key Lento", "coming-home": "presidio",
- "clean-up-after-donnie": "Hamlet", "down-to-earth": "casa", "don-gone": "Key Lento", "home-sweet-home": "casa", "discharge-time": "hospital",
+ "clean-up-after-donnie": "Hamlet", "down-to-earth": "marina", "don-gone": "Key Lento", "home-sweet-home": "casa", "discharge-time": "hospital",
  "what-s-in-the-bag": "starlet", "just-moved-in": "starlet", "girls-trip": "starlet", "coffee-break": "starlet",
  "welcome-to-vice-city": "Vice City", "tyrone": "La Perle", "kitty-litter-labs": "La Perle", "spin-on-this": "La Perle",
- "caught-slipping": "Bayside", "crosstown-traffic": "raul", "security-expert": "Waning Sands", "steal-the-zorrusso-for-randy": "Vice City",
- "another-life": "Washington Beach", "headliners": "Vice City", "close-surveillance": "Vice City", "delivery-method": "Vice City",
- "team-building": "Vice City", "fully-catered": "flea", "vcia-takedown": "raul", "sunset": "Washington Beach", "starting-from-zero": "Vice City",
- "bird-in-the-hand": "Vice City", "taking-liberties": "Tequesta Retreat", "doggie-bag": "Tequesta Retreat", "vc-baby": "Tequesta Retreat",
+ "caught-slipping": "Bayside", "crosstown-traffic": "raul", "security-expert": "Waning Sands", "steal-the-zorrusso-for-randy": "Ocean Beach",
+ "another-life": "Washington Beach", "headliners": "Washington Beach", "close-surveillance": "Ocean Beach", "delivery-method": "raul",
+ "team-building": "boxe", "fully-catered": "VCIA", "vcia-takedown": "raul", "sunset": "Washington Beach", "starting-from-zero": "Vice City",
+ "bird-in-the-hand": "Tequesta Retreat", "taking-liberties": "Tequesta Retreat", "doggie-bag": "Tequesta Retreat", "vc-baby": "Tequesta Retreat",
  "operation-savage-glory": "Tequesta Retreat", "honest-abe": "abe", "unfinished-business": "abe", "pay-abe-s-fee": "abe",
  "protective-custody": "Downtown", "the-end-of-the-road": "Downtown",
  # extras
  "esconda-o-dinheiro-no-assoalho": "casa", "pescar-no-pier-de-casa": "casa", "as-5-revistas-da-casa-do-jason": "casa", "a-moto-e-o-caiaque-do-quintal": "casa",
  "conserte-a-casa-do-jason": "casa", "meditar-com-a-lucia": "casa", "get-shirley-s-rum": "Key Lento", "steal-the-scooter": "Key Lento",
- "mr-mangrove-e-o-skunk-ape": "anchor", "camisa-e-bone-do-rusty-anchor": "anchor", "mergulhar-com-o-kenton": "kenton", "farol-de-belpoint": "belpoint",
+ "mr-mangrove-e-o-skunk-ape": "cottonmouth", "camisa-e-bone-do-rusty-anchor": "anchor", "mergulhar-com-o-kenton": "kenton", "farol-de-belpoint": "belpoint",
  "a-casa-em-forma-de-domo": "Bobcat Key", "o-dirigivel-thicc-herbie": "blimp", "the-final-flush": "Corsair Key", "escultura-triangler": "Corsair Key",
  "o-velho-marinheiro": "Key Lento", "5-colecionaveis-do-motel": "starlet", "pague-os-us-900-da-linda": "starlet", "o-dominator-do-wyman": "starlet",
  "a-escopeta-em-cima-da-cama": "starlet", "gellhorn-fun-fair": "Port Gellhorn", "circles-of-hell": "Port Gellhorn", "kyle-mckittrick": "mccfarm",
@@ -104,10 +104,10 @@ W("Drug Mule KZ-59", "Riquezas Keys", "Fuzil no fundo do mar, perto de uma lanch
 W("Arras Bullhead", "Key Lento", "Arpão vendido pelo velho marinheiro no bar, entre 2h e 4h. Recuse o preço e ele cai para US$ 5.")
 W("Brian's 1922", "Hamlet", "Pistola nos fundos de uma empresa de ventilação.")
 W("Marabunta Grande KZ-59", "Hamlet", "Arma dourada no Nova Auto Junkyard.")
-W("La Polilla KZ-56", "Bobcat Key", "Arma dourada na operação do Palmer Fishing Warehouse.", warn="Alguns guias chamam a mesma arma de La Polilla Negra KZ-59.")
+W("La Polilla KZ-56", "Bobcat Key", "Arma dourada na operação do Palmer Fishing Warehouse.", warn="O PowerPyx chama esta arma de La Polilla Negra KZ-59.")
 W("La Polilla Negra VF-G1", "Watson Bay", "Arma dourada. Um guia aponta o esconderijo de Watson Bay, outro a casa de pesca Palmer.", warn="Local em disputa entre os guias.")
 W("Turnt Nipper .38", "Bobcat Bight", "Num paramotor caído e preso numa árvore, ao norte de Bobcat Bay.")
-W("Gutterball Moreland 850", "starlet", "Escopeta em cima da cama do seu quarto quando Checking Out começa. Também aparece no Kingpin Bowling, perto da mesa de sinuca.", warn="A do motel dá para perder: some no fim do capítulo 2.")
+W("Gutterball Moreland 850", "kingpin", "Escopeta perto da mesa de sinuca do Kingpin Bowling.", warn="Também aparece na cama do seu quarto do motel quando Checking Out começa, e essa some no fim do capítulo 2.")
 W("Hellspawn Comshot 12", "Port Gellhorn", "Escopeta dada ao vencer Circles of Hell, na garagem de luz vermelha no norte da cidade.")
 W("Scrapper VF5C", "Port Gellhorn", "Submetralhadora silenciosa no andar de cima do La Cascara Motel.")
 W("Kolt & Associates Vatra", "Port Gellhorn", "Num galpão da cidade.")
@@ -132,7 +132,7 @@ W("PTT Youngin$ K17", "Southside", "No Kamar Devon Community Center.")
 W("Bruiser Super400", "Rockridge", "À venda na Vice City Gun & Pawn por US$ 5.930.")
 W("Cargo H&L .38", "Port Vice City", "Suba as pilhas de carga, passe da segurança e olhe dentro do contêiner amarelo da Scoop.")
 W("Mercenary LMG 6", "Port Vice City", "No contêiner laranja da Scoop na beira do cais, em cima de outros dois, perto das cadeiras.")
-W("Vice City Heathen", "Ocean Beach", "Arma única da faixa de praia.", warn="Um guia diz Ocean Beach, outro Vice Beach, sem o prédio.")
+W("Vice City Heathen", "Ocean Beach", "À venda na loja Prestige Firearms.")
 W("Monty's 1922", (.3588, .6836), "Pistola dourada no chão, ao lado do Monty, durante The Missing Link.", warn="Dá para perder: some quando a missão avança.")
 W("Kalinga .50 do Gil", "raul", "No cofre de treino, durante Safe Word.", warn="Dá para perder: some quando a missão avança.")
 W("LMG-6 do Francisco", "VCIA", "Durante VCIA Takedown.", warn="Dá para perder: só nessa missão.")
@@ -144,7 +144,7 @@ NA, FC, PA, CO, SW = "Vice City Narcos", "Vice City Club de Futbol", "Los Santos
 NS = "Conjunto não informado"
 C("Aimie", DD, "anchor", "Dentro do bar Rusty Anchor.")
 C("Harley", DD, "delights", "No banco da parede leste, dentro do Delights Cabaret.")
-C("Vicki", DD, "starlet", "No chão do banheiro do escritório, atrás da recepção do motel.", warn="Dá para perder: o motel fecha no fim do capítulo 2. Um guia diz que há um segundo local.")
+C("Vicki", DD, "Southside", "No telhado de uma casa, embaixo de uma cadeira de camping azul. Encoste um carro para subir.", warn="Outro guia aponta o banheiro do escritório do Starlet Motel, que fecha no fim do capítulo 2.")
 C("Lexi Campbell (ouro)", JH, "drivein", "No cofre do prédio grafitado ao lado da tela do drive-in. Entre com a Snap Gun pela porta da esquerda.")
 C("Kelly (vermelho)", JH, "Port Gellhorn", "Num trailer rosa a oeste da Gellhorn Avenue, na gaveta aberta do quarto.")
 C("Zaria “RI RI” Luckett (prata)", JH, (.2755, .3590), "Num vagão de trem ao lado dos trilhos, logo ao norte da oficina do Moses.")
@@ -154,7 +154,7 @@ C("Jada Watts (prata)", JH, "Bobcat Key", "Na ilha.", warn="Outro guia aponta Wa
 C("Kadisha (roxo)", JH, "starlet", "No parapeito da janela de uma garagem pequena, a oeste do motel.")
 C("Christel (vermelho)", JH, "La Perle", "No lado sudoeste do telhado do prédio do Tyrone.")
 C("Kelly (roxo)", JH, "Tequesta", "Em cima dos contêineres a oeste do Vice Seven Condominiums, depois dos dois motéis em forma de C.")
-C("Vanessa (ouro)", JH, "Bayside", "No cofre da sala dos fundos da Uncle Jack's Liquor, perto da Velo Fino Drive.")
+C("Vanessa (ouro)", JH, "Bayside", "No cofre da sala dos fundos da Uncle Jack's Liquor. Código 7869. Dá para entrar pela porta de trás sem alertar ninguém.")
 C("Jemila (vermelho)", JH, "Rockridge", "No telhado da Lisette Food Store, na borda acima do letreiro, no norte do bairro.")
 C("Boris (bronze)", HK, "Washington Beach", "Sala dos funcionários do 247 com posto Xero, na Atlantic Ave, em cima de um colchão sujo.")
 C("Boris (ouro)", HK, "Grassrivers", "Na doca abandonada a nordeste, na borda da entrada do prédio branco pequeno junto à cerca.")
@@ -173,13 +173,13 @@ C("Death of Swallow (azul)", NS, "Key Lento", "Na mesa de jantar de uma casa de 
 C("Immigrantasma (vermelho)", NS, "Abismo Key", "No vaso da última cabine do banheiro público, na ponta oeste da ilha.")
 C("Right Wing vs Left Wing (vermelho)", NS, "Port Gellhorn", "No carrinho bate-bate do parque abandonado, ao lado de um gnomo.")
 C("Marquise Bernard", PA, "kenton", "Em cima de um barril encostado no Island Dreams Boat Charters, no fim do píer.")
-C("Quinton Allen (prata)", PA, "Ambrosia", "Dentro do cofre da Jackson's Tire Co.")
+C("Quinton Allen (prata)", PA, "Ambrosia", "No cofre do quarto 115 do Big Day Motel. Código 4242.")
 C("Lupin Juarez", FC, "anchor", "No móvel da TV do trailer vermelho e cinza em frente ao Rusty Anchor.")
 C("Jesus De Fuente", CO, "Hamlet", "Prédio amarelo grande na Galerina Street, na ponta do corrimão da varanda do segundo andar.")
 C("Franklin Turner (ouro)", CO, "Capri", "Mansão na Coconut Cove Ct, segundo andar, em cima da cômoda ao lado da escada.")
 C("Christian Freeman (prata)", SW, "drivein", "No outdoor do drive-in, na I-404.")
 C("Carl Kasey", NA, "Key Lento", "No chão, ao lado de uma mochila, perto da quadra de basquete da Surfside Dr.")
-C("Bryson Powers", NA, "starlet", "Na lavanderia do motel.", warn="A do motel some no fim do capítulo 2. Outro guia aponta a cabine de salva-vidas no sul de Washington Beach.")
+C("Bryson Powers", NA, "Washington Beach", "Numa mesa dentro da cabine de salva-vidas.", warn="Outro guia aponta a lavanderia do Starlet Motel, que fecha no fim do capítulo 2.")
 C("Otis Adams", NA, "terminal", "Terminal central do aeroporto, numa cadeira preta entre o balcão C e a casa de câmbio.")
 C("Kyle Lewicki (laranja)", NA, "Capri", "Atrás do salão Hair By Clair, na West Mariana Ave. Suba a escada verde até a mesa.")
 C("Dylan Ezequiel Mack Jr. (ouro)", NA, "Washington Beach", "No telhado mais alto do Amphitrite Apartments, ao lado de uma toalha rosa e branca.")
@@ -188,54 +188,29 @@ C("Santiago Lopez", NS, "Key Lento", "No trailer amarelo e branco da Peach Palm 
 C("Lionel Taber", NS, "Key Lento", "Casa amarela sobre palafitas no norte da ilha, na pia do banheiro.")
 C("Pricilla Pace (prata)", NS, "Permit Keys", "Na praia norte da ilha do meio.")
 C("Beverly (ouro)", NS, "Riquezas Keys", "Ao lado de uma cadeira de praia numa ilha isolada.")
-C("Victor Maravilla", NS, "starlet", "Dentro do motel.", warn="Dá para perder: o motel fecha no fim do capítulo 2.")
+C("Victor Maravilla", NS, "Ambrosia", "Num banco do lado de fora dos banheiros.", warn="Outro guia aponta o Starlet Motel, que fecha no fim do capítulo 2.")
 C("Alexander Avain (azul)", NS, "ltd", "Sala dos funcionários do posto LTD.")
 C("Funny Bones (rosa)", NS, "Hamlet", "No chão do banheiro dos funcionários do posto Globe Oil.")
 C("Nicole", NS, "Hamlet", "Apartamento do alto, à direita, na fileira do meio dos prédios ao sul do presídio.")
 
-# ---- Fotos: f = captura do guia; g = guia de onde ela vem; q = busca de imagens pelo nome do lugar
-PHOTOS = json.loads((HERE / "data/mission_photos.json").read_text())
-PHOTO_ALIAS = {"girls-trip": "girl-s-trip", "cacar-com-o-bret-vogel": "veteran-hunted", "steal-the-zorrusso-for-randy": "clonin-keys-makin-gs",
-               "mr-mangrove-e-o-skunk-ape": "help-kirk-find-mr-mangrove", "kyle-mckittrick": "check-out-mckittrick-farm"}
-VENUE = {
- "esconda-o-dinheiro-no-assoalho": "Jason's House Key Lento", "pescar-no-pier-de-casa": "Jason's House pier Key Lento", "as-5-revistas-da-casa-do-jason": "Jason's House Key Lento",
- "a-moto-e-o-caiaque-do-quintal": "Jason's House backyard", "conserte-a-casa-do-jason": "Jason's House Key Lento", "meditar-com-a-lucia": "Jason's House meditation spot",
- "home-sweet-home": "Jason's House Key Lento", "down-to-earth": "Jason's House Key Lento", "prologue": "Hamlet Correctional prison", "coming-home": "Hamlet Correctional prison",
- "gone-fishing": "Brian's Boat Works Marina Key Lento", "discharge-time": "Vice City Hospital Rockridge", "what-s-in-the-bag": "Starlet Motel", "coffee-break": "Starlet Motel",
- "camisa-e-bone-do-rusty-anchor": "Rusty Anchor bar Key Lento", "mergulhar-com-o-kenton": "Island Dreams Boat Charters", "farol-de-belpoint": "Belpoint lighthouse",
- "a-casa-em-forma-de-domo": "Bobcat Key dome house", "o-dirigivel-thicc-herbie": "Thicc Herbie blimp Maroon Key", "the-final-flush": "The Final Flush Corsair Key",
- "escultura-triangler": "Triangler sculpture", "o-velho-marinheiro": "Key Lento old sailor bar", "5-colecionaveis-do-motel": "Starlet Motel", "pague-os-us-900-da-linda": "Starlet Motel office",
- "o-dominator-do-wyman": "Starlet Motel Dominator", "a-escopeta-em-cima-da-cama": "Starlet Motel room", "gellhorn-fun-fair": "Gellhorn Fun Fair", "circles-of-hell": "Circles of Hell garage Port Gellhorn",
- "o-navio-fantasma-do-farol": "Little Hardin Island lighthouse ghost ship", "mirante-de-kalaga": "Mount Kalaga lookout", "ocean-beach-de-noite": "Ocean Beach at night",
- "o-notebook-do-apartamento": "Bayside apartment", "as-2-revistas-da-bayside": "Bayside apartment", "muscle-sands": "Muscle Sands Ocean Beach", "o-periscopio-gigante": "Downtown Vice City periscope sculpture",
- "o-ninho-no-topo-da-antena": "Bluegrass radio mast nest", "o-manobrista-do-y-hotel": "Y Hotel valet", "sunset": "Y Hotel", "fully-catered": "Tisha-Wocka Flea Market",
- "vcia-takedown": "Raul planning room Stockyard", "honest-abe": "Lucretia Law Firm", "unfinished-business": "Lucretia Law Firm", "skyline-na-hora-azul": "Vice City skyline sunset",
- "arma-kingfishers-w-22": "Fishing Shacks Wetman Bay", "arma-kingfishers-laird-350": "Manatee Motel", "arma-crabshack-vf5": "Pelican Valley research outpost boathouse",
- "arma-marabunta-grande-kz-59": "Nova Auto Junkyard Hamlet", "arma-la-polilla-kz-56": "Palmer Fishing Warehouse", "arma-scrapper-vf5c": "La Cascara Motel", "arma-stoner-k17-mcd": "Big Day Motel Ambrosia",
- "arma-final-chapter-kvga-12": "Final Chapter warehouse Ambrosia", "arma-hellspawn-comshot-12": "Circles of Hell garage Port Gellhorn", "arma-san4san-k17": "Sound4Sound Studio Stockyard",
- "arma-iron-oak-wcr1": "Iron & Oak store", "arma-little-cuba-hind": "Martez Empeños Little Cuba", "arma-guardia-brothers-fra": "Casa Guardia Little Cuba", "arma-low-point-nipper-38": "Payday Loans Little Cuba",
- "arma-guardian-es18": "Saber Shipping Yard Balsero", "arma-guardia-brothers-vf5": "Saber Shipping Balsero", "arma-conspiracist-type-9-e-h-at": "Balsero conspiracist bunker trailer",
- "arma-chromium-w-10": "La Perle Trap House", "arma-san4san-kz-59": "Janjak's Garage La Perle", "arma-ptt-youngin-k17": "Kamar Devon Community Center", "arma-bruiser-super400": "Vice City Gun & Pawn",
- "arma-cargo-h-l-38": "Port Vice City yellow Scoop container", "arma-mercenary-lmg-6": "Port Vice City orange Scoop container", "arma-gutterball-moreland-850": "Starlet Motel",
-}
-CARD_VENUE = {
- "Aimie": "Rusty Anchor bar", "Harley": "Delights Cabaret", "Vicki": "Starlet Motel office", "Lexi Campbell (ouro)": "Gellhorn Drive-In", "Zaria “RI RI” Luckett (prata)": "Moses garage Port Gellhorn train",
- "Vanessa (ouro)": "Uncle Jack's Liquor Bayside", "Jemila (vermelho)": "Lisette Food Store", "Kelly (roxo)": "Vice Seven Condominiums", "Kadisha (roxo)": "Starlet Motel", "Boris (bronze)": "247 Xero Atlantic Ave Washington Beach",
- "Skyla": "Velvet Palm Executive Motel", "Angel (prata)": "Dome Depot Big Pine", "Angel (bronze)": "Blue Shell Oyster Farms", "Bambi": "Ciao Mangione Ocean Beach", "Diagnosis (azul)": "Pawn Stash La Perle",
- "Wokester (azul)": "Wonder Whale Key Lento", "Right Wing vs Left Wing (vermelho)": "Gellhorn Fun Fair", "Marquise Bernard": "Island Dreams Boat Charters", "Quinton Allen (prata)": "Jackson's Tire Co Ambrosia",
- "Lupin Juarez": "Rusty Anchor trailer", "Christian Freeman (prata)": "Gellhorn Drive-In billboard", "Bryson Powers": "Starlet Motel laundry", "Otis Adams": "VCIA airport terminal", "Kyle Lewicki (laranja)": "Hair By Clair Capri",
- "Dylan Ezequiel Mack Jr. (ouro)": "Amphitrite Apartments", "Victor Maravilla": "Starlet Motel", "Alexander Avain (azul)": "LTD gas station Hamlet", "Funny Bones (rosa)": "Globe Oil Hamlet", "Christel (vermelho)": "Tyrone building La Perle",
-}
-used = set()
+# ---- Correções conferidas nos guias de cartas do PowerPyx. O id fica como está para não perder o progresso salvo.
+SETS = {"delights-dancers-aimie": "Nine1Nine Dancers", "wokester-azul": "The Legends of Ratface", "death-of-swallow-azul": "The Legends of Ratface",
+        "immigrantasma-vermelho": "Right Wing America's Hero", "right-wing-vs-left-wing-vermelho": "Right Wing America's Hero", "dartanyon-pearson": "Liberty City Wrath",
+        "santiago-lopez": PA, "lionel-taber": "Los Santos Pounders", "pricilla-pace-prata": JH, "beverly-ouro": HK, "victor-maravilla": CO,
+        "alexander-avain-azul": "Liberty City Penetrators", "funny-bones-rosa": ED, "nicole": DD}
+for k, v in SETS.items():
+    hit = [p for p in pins if p["id"] in ("carta-" + k, "carta-conjunto-nao-informado-" + k)]
+    assert len(hit) == 1, k
+    hit[0]["s"] = v
+
+# ---- Fotos: f = o lugar, m = o mapa do jogo aproximado. Só o nome do arquivo no PowerPyx.
+PHOTOS = json.loads((HERE / "data/photos.json").read_text())
 for p in pins:
-    ph = PHOTOS.get(PHOTO_ALIAS.get(p["id"], p["id"]))
-    if ph: p["f"], p["g"] = ph
-    v = CARD_VENUE.get(p["t"]) if p["l"] == "carta" else VENUE.get(p["id"])
-    if v: used.add(p["t"] if p["l"] == "carta" else p["id"]); p["v"] = v
-    base = p["t"].split(" (")[0]
-    p["q"] = "GTA 6 " + (v or {"missao": base + " mission start location", "arma": base + " location", "carta": base + " card location"}.get(p["l"], base + " location"))
-assert not (set(VENUE) | set(CARD_VENUE)) - used, (set(VENUE) | set(CARD_VENUE)) - used
-print("com captura do guia:", sum("f" in p for p in pins), "| busca pelo nome do prédio:", sum("v" in p and "f" not in p for p in pins), "| busca pelo item:", sum("v" not in p and "f" not in p for p in pins))
+    f, m = PHOTOS.pop(p["id"], ("", ""))
+    if f: p["f"] = f
+    if m: p["m"] = m
+assert not PHOTOS, PHOTOS
+print("com foto do lugar:", sum("f" in p for p in pins), "de", len(pins))
 
 seen = set()
 by = {}
@@ -243,6 +218,6 @@ for p in pins:
     assert p["id"] not in seen, p["id"]; seen.add(p["id"])
     assert 0 < p["x"] < 1 and 0 < p["y"] < 1, p["id"]
     by.setdefault(p["l"], []).append(p["p"])
-(HERE / "web/places.json").write_text(json.dumps(pins, ensure_ascii=False, separators=(",", ":")).replace('},{"id"', '},\n{"id"') + "\n")
+(HERE / "SemPressa/places.json").write_text(json.dumps(pins, ensure_ascii=False, separators=(",", ":")).replace('},{"id"', '},\n{"id"') + "\n")
 for k, v in by.items(): print(k, len(v), "exatos", v.count(0), "no local", v.count(1), "área", v.count(2))
 print("missões do guia:", sum(s["kind"] == "missao" for c in chapters for s in c["steps"]))

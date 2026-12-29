@@ -1,11 +1,11 @@
 # Créditos
 
-- `web/map/*.webp`: mapa de YANIS e da GTA VI Mapping Community, via gtadb.org e
+- `SemPressa/Map/*.webp`: mapa de YANIS e da GTA VI Mapping Community, via gtadb.org e
   colaboradores (https://github.com/rolux/gtadb.org), licença CC BY 4.0
   (https://creativecommons.org/licenses/by/4.0/). Alterado: dividido em seis partes
   e recomprimido.
-- `data/mission_photos.json`: só links para capturas no PowerPyx, nenhuma imagem
-  copiada. Também veio do GTA 6 Loot Map.
+- `data/photos.json`: nomes de arquivo das capturas de GTA VI feitas pelo PowerPyx
+  (https://www.powerpyx.com). As imagens não ficam neste repositório.
 - `data/mission_points.json`: extraído do GTA 6 Loot Map
   (https://www.npmjs.com/package/gta6-loot-map), sob a licença abaixo.
 

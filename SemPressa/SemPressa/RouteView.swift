@@ -211,6 +211,12 @@ struct StepRow: View {
             if let duvida = step.duvida {
                 Text("Fontes divergem: \(duvida)").font(.subheadline).foregroundStyle(Color.dim)
             }
+            if let place = progress.placeByID[step.id] {
+                if step.spoiler != true, let photo = place.photos.first { PhotoCard(photo: photo) }
+                Button("Ver no mapa") { progress.mapTarget = place.id }
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Color.aqua)
+                    .frame(minHeight: 44)
+            }
             if step.kind == .missao && !isDone {
                 Button("Já passei daqui: marcar as missões até esta") { withAnimation { progress.markMissions(upTo: step) } }
                     .font(.subheadline.weight(.semibold)).foregroundStyle(Color.aqua)
