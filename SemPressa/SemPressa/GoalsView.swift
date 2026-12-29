@@ -7,24 +7,26 @@ struct GoalsView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    Text("A história vale metade dos 100%. O jogo tem 35 linhas. Aqui estão as 28, além da história, que os guias confirmam com número. O resto aparece no jogo em Progress, Stats, 100% Completion.")
-                        .font(.subheadline).foregroundStyle(Color.dim)
-                }
-                ForEach(progress.guide.groups) { group in
-                    Section(group.title) {
-                        ForEach(group.goals) { GoalRow(goal: $0, editing: $editing) }
+                Group {
+                    Section {
+                        Text("A história vale metade dos 100%. O jogo tem 35 linhas. Aqui estão as 28, além da história, que os guias confirmam com número. O resto aparece no jogo em Progress, Stats, 100% Completion.")
+                            .font(.subheadline).foregroundStyle(Color.dim)
+                    }
+                    ForEach(progress.guide.groups) { group in
+                        Section(group.title) {
+                            ForEach(group.goals) { GoalRow(goal: $0, editing: $editing) }
+                        }
+                    }
+                    Section("De onde veio") {
+                        Text("Guia de fã, sem ligação com a Rockstar. O conteúdo foi montado a partir de resumos de busca destes guias em 29/12/2026. A ordem das paradas é sugestão. Só os prazos são do jogo.")
+                            .font(.subheadline).foregroundStyle(Color.dim)
+                        ForEach(progress.guide.sources, id: \.self) { s in
+                            if s.count == 2, let url = URL(string: s[1]) { Link(s[0], destination: url) }
+                        }
                     }
                 }
-                Section("De onde veio") {
-                    Text("Guia de fã, sem ligação com a Rockstar. O conteúdo foi montado a partir de resumos de busca destes guias em 29/12/2026. A ordem das paradas é sugestão. Só os prazos são do jogo.")
-                        .font(.subheadline).foregroundStyle(Color.dim)
-                    ForEach(progress.guide.sources, id: \.self) { s in
-                        if s.count == 2, let url = URL(string: s[1]) { Link(s[0], destination: url) }
-                    }
-                }
+                .listRowBackground(Color.card)
             }
-            .listRowBackground(Color.card)
             .scrollContentBackground(.hidden)
             .background(Color.ground)
             .navigationTitle("Rumo aos 100%")
